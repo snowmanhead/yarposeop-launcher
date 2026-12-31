@@ -14,6 +14,7 @@ const { execFile, spawn } = require('child_process')
 const crypto = require('crypto')
 const fs = require('fs')
 const http = require('http')
+const net = require('net')
 const os = require('os')
 const path = require('path')
 
@@ -411,8 +412,144 @@ function runPowerShellDialog(script) {
 
 function openWindowsTarget(target) {
     if (process.platform === 'win32') {
-        spawn('cmd.exe', ['/c', 'start', '', target], { windowsHide: true, detached: true, stdio: 'ignore' }).unref()
+        spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', 'Start-Process -FilePath $env:YAR_OPEN_TARGET'], {
+            env: { ...process.env, YAR_OPEN_TARGET: String(target) },
+            windowsHide: true,
+            detached: true,
+            stdio: 'ignore'
+        }).unref()
     }
+}
+
+function getFreeLocalPort() {
+    return new Promise((resolve, reject) => {
+        const srv = net.createServer()
+        srv.listen(0, '127.0.0.1', () => {
+            const p = srv.address().port
+            srv.close(() => resolve(p))
+        })
+        srv.on('error', reject)
+    })
+}
+
+let msLoginActive = false
+
+/**
+ * Open a clean 520x660 native Microsoft OAuth popup window using signed Edge/Chrome --app mode
+ * and automatically capture the nativeclient ?code=... redirect without any manual URL copy-paste.
+ */
+async function performInteractiveMicrosoftLogin() {
+    if (msLoginActive) {
+        throw new Error('Microsoft 로그인 창이 이미 열려 있습니다.')
+    }
+    const browser = findSignedBrowserExecutable()
+    if (!browser) {
+        throw new Error('Microsoft Edge 또는 Google Chrome을 찾을 수 없습니다.')
+    }
+
+    msLoginActive = true
+    const debugPort = await getFreeLocalPort()
+    const oauthProfileDir = path.join(configManager.paths.launcherDir, 'oauth-window-profile')
+    fs.mkdirSync(oauthProfileDir, { recursive: true })
+
+    const REDIRECT_PREFIX = 'https://login.microsoftonline.com/common/oauth2/nativeclient?'
+    const authUrl = `https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?prompt=select_account&client_id=${encodeURIComponent(AZURE_CLIENT_ID)}&response_type=code&scope=XboxLive.signin%20offline_access&redirect_uri=https://login.microsoftonline.com/common/oauth2/nativeclient`
+
+    return new Promise((resolve, reject) => {
+        let settled = false
+        let codeCaptured = false
+        const child = spawn(browser, [
+            `--app=${authUrl}`,
+            `--user-data-dir=${oauthProfileDir}`,
+            `--remote-debugging-port=${debugPort}`,
+            '--window-size=520,660',
+            '--no-first-run',
+            '--no-default-browser-check',
+            '--disable-extensions'
+        ], { stdio: 'ignore' })
+
+        let pollTimer = null
+        let timeoutTimer = null
+
+        const cleanup = () => {
+            msLoginActive = false
+            if (pollTimer) clearInterval(pollTimer)
+            if (timeoutTimer) clearTimeout(timeoutTimer)
+            try {
+                if (child && !child.killed) {
+                    if (process.platform === 'win32' && child.pid) {
+                        spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+                    } else {
+                        child.kill()
+                    }
+                }
+            } catch {}
+        }
+
+        const finishOk = (val) => {
+            if (settled) return
+            settled = true
+            cleanup()
+            resolve(val)
+        }
+
+        const finishErr = (err) => {
+            if (settled) return
+            settled = true
+            cleanup()
+            reject(err)
+        }
+
+        child.on('error', (err) => finishErr(new Error(`로그인 창 실행 실패: ${err.message}`)))
+        child.on('exit', () => {
+            if (!settled && !codeCaptured) {
+                finishErr(new Error('Microsoft 로그인이 취소되었습니다.'))
+            }
+        })
+
+        // Timeout after 5 minutes
+        timeoutTimer = setTimeout(() => {
+            finishErr(new Error('Microsoft 로그인 시간이 초과되었습니다. 다시 시도해 주세요.'))
+        }, 5 * 60 * 1000)
+
+        pollTimer = setInterval(async () => {
+            if (settled) return
+            try {
+                const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`)
+                if (!res.ok) return
+                const targets = await res.json()
+                const hit = targets.find((t) => typeof t.url === 'string' && t.url.startsWith(REDIRECT_PREFIX))
+                if (!hit) return
+
+                // Stop polling immediately while exchanging OAuth code
+                codeCaptured = true
+                clearInterval(pollTimer)
+                pollTimer = null
+                try {
+                    if (process.platform === 'win32' && child.pid) {
+                        spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+                    } else {
+                        child.kill()
+                    }
+                } catch {}
+
+                const params = new URL(hit.url).searchParams
+                const code = params.get('code')
+                const errDesc = params.get('error_description') || params.get('error')
+                if (errDesc || !code) {
+                    return finishErr(new Error(errDesc || 'Microsoft 인증 코드를 받지 못했습니다.'))
+                }
+
+                const account = await exchangeMicrosoftCode(code, false)
+                const pub = configManager.setMicrosoftAccount(account)
+                logger.info('MsAuth', `Signed in Microsoft account: ${pub.displayName}`)
+                broadcastState()
+                finishOk(pub)
+            } catch {
+                // Browser still booting or closed; continue polling until exit
+            }
+        }, 250)
+    })
 }
 
 function findSignedBrowserExecutable() {
@@ -557,26 +694,8 @@ function createDesktopServer() {
                     broadcastState()
                     return sendJson(res, 200, { ok: true })
                 }
-                if (pathname === '/api/auth/start') {
-                    const authUrl = `https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?prompt=select_account&client_id=${encodeURIComponent(AZURE_CLIENT_ID)}&response_type=code&scope=XboxLive.signin%20offline_access&redirect_uri=https://login.microsoftonline.com/common/oauth2/nativeclient`
-                    openWindowsTarget(authUrl)
-                    return sendJson(res, 200, { authUrl })
-                }
-                if (pathname === '/api/auth/complete') {
-                    const input = String(body.redirectUrlOrCode || '').trim()
-                    if (!input) throw new Error('리디렉션 URL 또는 인증 코드를 입력해 주세요.')
-                    let code = input
-                    if (input.startsWith('http://') || input.startsWith('https://')) {
-                        const parsed = new URL(input)
-                        code = parsed.searchParams.get('code') || ''
-                        const errDesc = parsed.searchParams.get('error_description') || parsed.searchParams.get('error')
-                        if (errDesc) throw new Error(errDesc)
-                    }
-                    if (!code) throw new Error('URL에서 인증 코드(code=...)를 찾을 수 없습니다.')
-                    const account = await exchangeMicrosoftCode(code, false)
-                    const pub = configManager.setMicrosoftAccount(account)
-                    logger.info('MsAuth', `Signed in Microsoft account: ${pub.displayName}`)
-                    broadcastState()
+                if (pathname === '/api/auth/login') {
+                    const pub = await performInteractiveMicrosoftLogin()
                     return sendJson(res, 200, pub)
                 }
                 if (pathname === '/api/auth/logout') {
