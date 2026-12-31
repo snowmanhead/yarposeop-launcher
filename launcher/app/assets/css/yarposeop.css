@@ -370,11 +370,11 @@ input, select, textarea {
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 1.02fr 1.08fr;
+    grid-template-columns: 1.05fr 1.05fr;
     align-items: center;
     min-height: 292px;
     padding: 28px 20px 24px 32px;
-    background: linear-gradient(120deg, #ffffff 0%, #fffdf6 52%, #fff8dc 100%);
+    background: linear-gradient(115deg, #ffffff 0%, #fffdf6 48%, #ffffff 74%, #fff9e6 100%);
     border-color: #f1ecd9;
 }
 
@@ -397,10 +397,11 @@ input, select, textarea {
 }
 
 .hero-title {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 900;
-    line-height: 1.24;
+    line-height: 1.28;
     letter-spacing: -0.03em;
+    word-break: keep-all;
     color: #2b303e;
     margin-bottom: 12px;
 }
@@ -456,7 +457,8 @@ input, select, textarea {
     max-height: 246px;
     object-fit: contain;
     mix-blend-mode: multiply;
-    filter: drop-shadow(0 8px 18px rgba(45, 50, 72, 0.1));
+    border-radius: 16px;
+    filter: drop-shadow(0 8px 18px rgba(45, 50, 72, 0.08));
     transition: transform 240ms ease;
 }
 

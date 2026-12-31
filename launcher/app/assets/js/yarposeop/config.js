@@ -1,5 +1,6 @@
 'use strict'
 
+const { execFileSync } = require('child_process')
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
@@ -32,13 +33,64 @@ function getElectronSafeStorage() {
             return electron.safeStorage
         }
     } catch {
-        // Running outside Electron (e.g. automated Node tests)
+        // Running outside Electron (desktop-host.js / tests)
     }
     return null
 }
 
+/**
+ * Cross-runtime Windows DPAPI (CurrentUser scope) encryption/decryption.
+ * Works identically in BOTH Electron (index.js) and Signed-Runtime Desktop Host (desktop-host.js).
+ */
+function winDpapiProtect(plainText) {
+    if (process.platform !== 'win32') return null
+    try {
+        const b64In = Buffer.from(String(plainText), 'utf8').toString('base64')
+        const ps = [
+            'Add-Type -AssemblyName System.Security;',
+            '$bytes = [Convert]::FromBase64String($env:YAR_DPAPI_IN);',
+            '$enc = [System.Security.Cryptography.ProtectedData]::Protect($bytes, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser);',
+            '[Console]::Write([Convert]::ToBase64String($enc))'
+        ].join(' ')
+        const out = execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], {
+            env: { ...process.env, YAR_DPAPI_IN: b64In },
+            windowsHide: true,
+            encoding: 'utf8',
+            timeout: 10000
+        }).trim()
+        return out || null
+    } catch {
+        return null
+    }
+}
+
+function winDpapiUnprotect(cipherB64) {
+    if (process.platform !== 'win32') return null
+    try {
+        const ps = [
+            'Add-Type -AssemblyName System.Security;',
+            '$bytes = [Convert]::FromBase64String($env:YAR_DPAPI_IN);',
+            '$dec = [System.Security.Cryptography.ProtectedData]::Unprotect($bytes, $null, [System.Security.Cryptography.DataProtectionScope]::CurrentUser);',
+            '[Console]::Write([System.Text.Encoding]::UTF8.GetString($dec))'
+        ].join(' ')
+        const out = execFileSync('powershell.exe', ['-NoProfile', '-Command', ps], {
+            env: { ...process.env, YAR_DPAPI_IN: String(cipherB64) },
+            windowsHide: true,
+            encoding: 'utf8',
+            timeout: 10000
+        })
+        return out || null
+    } catch {
+        return null
+    }
+}
+
 function encryptSecret(plain) {
     if (!plain) return null
+    const winEnc = winDpapiProtect(plain)
+    if (winEnc) {
+        return { enc: 'win-dpapi', value: winEnc }
+    }
     const ss = getElectronSafeStorage()
     if (ss) {
         return { enc: 'dpapi', value: ss.encryptString(String(plain)).toString('base64') }
@@ -49,6 +101,9 @@ function encryptSecret(plain) {
 function decryptSecret(stored) {
     if (!stored) return null
     if (typeof stored === 'string') return stored
+    if (stored.enc === 'win-dpapi') {
+        return winDpapiUnprotect(stored.value)
+    }
     if (stored.enc === 'dpapi') {
         const ss = getElectronSafeStorage()
         if (ss) {
@@ -66,6 +121,7 @@ function decryptSecret(stored) {
 class YarConfigManager {
     constructor(customRoot) {
         this.paths = ensureRuntimeLayout(resolveRuntimePaths(customRoot || getDefaultDataRoot()))
+        this._decryptedAccountCache = undefined
         this.data = this._load()
     }
 
@@ -89,7 +145,7 @@ class YarConfigManager {
                 fullscreen: false
             },
             launcherBehavior: {
-                onGameLaunch: 'minimize', // 'minimize' | 'hide' | 'keep'
+                onGameLaunch: 'minimize',
                 autoCheckUpdates: true,
                 allowPrerelease: false
             },
@@ -106,7 +162,6 @@ class YarConfigManager {
         }
         try {
             const parsed = JSON.parse(fs.readFileSync(this.paths.settingsPath, 'utf8'))
-            // Auto-migrate legacy local dev default URL to the live GitHub HTTPS distribution URL
             if (parsed.releaseServiceUrl === 'http://127.0.0.1:8787') {
                 parsed.releaseServiceUrl = def.releaseServiceUrl
             }
@@ -208,6 +263,7 @@ class YarConfigManager {
     setMicrosoftAccount(acct) {
         if (!acct) {
             this.data.account = null
+            this._decryptedAccountCache = null
             this.save()
             return null
         }
@@ -224,35 +280,75 @@ class YarConfigManager {
                 expires_at: acct.microsoft.expires_at
             }
         }
+        this._decryptedAccountCache = {
+            type: 'microsoft',
+            uuid: acct.uuid,
+            displayName: acct.displayName,
+            xuid: acct.xuid || '',
+            accessToken: acct.accessToken,
+            expiresAt: acct.expiresAt,
+            microsoft: {
+                access_token: acct.microsoft.access_token,
+                refresh_token: acct.microsoft.refresh_token,
+                expires_at: acct.microsoft.expires_at
+            }
+        }
         this.save()
         return this.getPublicAccount()
     }
 
     getDecryptedAccount() {
+        if (this._decryptedAccountCache !== undefined) {
+            return this._decryptedAccountCache
+        }
         const a = this.data.account
-        if (!a) return null
-        return {
+        if (!a) {
+            this._decryptedAccountCache = null
+            return null
+        }
+        const accessToken = decryptSecret(a.accessToken)
+        const msAccess = decryptSecret(a.microsoft?.access_token)
+        const msRefresh = decryptSecret(a.microsoft?.refresh_token)
+
+        // If stored token came from an incompatible runtime (e.g. legacy Electron-only safeStorage)
+        // and neither accessToken nor refresh_token can be decrypted, treat as unusable session.
+        if (!accessToken && !msRefresh) {
+            this._decryptedAccountCache = null
+            return null
+        }
+
+        const decrypted = {
             type: a.type,
             uuid: a.uuid,
             displayName: a.displayName,
             xuid: a.xuid || '',
-            accessToken: decryptSecret(a.accessToken),
+            accessToken,
             expiresAt: a.expiresAt,
             microsoft: {
-                access_token: decryptSecret(a.microsoft?.access_token),
-                refresh_token: decryptSecret(a.microsoft?.refresh_token),
+                access_token: msAccess,
+                refresh_token: msRefresh,
                 expires_at: a.microsoft?.expires_at
             }
         }
+        this._decryptedAccountCache = decrypted
+
+        // Auto-upgrade legacy Electron 'dpapi' format to cross-runtime 'win-dpapi' whenever decrypted inside Electron
+        if (a.accessToken?.enc === 'dpapi' && process.platform === 'win32') {
+            try {
+                this.setMicrosoftAccount(decrypted)
+            } catch {}
+        }
+
+        return decrypted
     }
 
     getPublicAccount() {
-        const a = this.data.account
-        if (!a) return null
+        const acct = this.getDecryptedAccount()
+        if (!acct) return null
         return {
-            type: a.type,
-            uuid: a.uuid,
-            displayName: a.displayName
+            type: acct.type,
+            uuid: acct.uuid,
+            displayName: acct.displayName
         }
     }
 
