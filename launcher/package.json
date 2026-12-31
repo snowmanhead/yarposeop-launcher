@@ -1,7 +1,7 @@
 {
   "name": "yarposeop-launcher",
-  "version": "1.0.0",
-  "productName": "Yarposeop Launcher",
+  "version": "1.0.1",
+  "productName": "야르포섭 런처",
   "description": "야르포섭 (Yarposeop) 전용 Minecraft Java / NeoForge 런처 (Helios Launcher 기반)",
   "author": "야르포섭 운영팀 (Helios Launcher Foundation by Daniel Scalzi)",
   "license": "UNLICENSED",
@@ -11,8 +11,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder build",
-    "dist:win": "electron-builder build --win portable --x64",
-    "dist:win:nsis": "electron-builder build --win nsis --x64",
+    "dist:win": "electron-builder build --win nsis --x64 --publish never",
+    "dist:win:portable": "electron-builder build --win portable --x64 --publish never",
     "dist:dir": "electron-builder build --win dir --x64",
     "lint": "eslint ."
   },
