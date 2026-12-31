@@ -12,7 +12,9 @@
     "release:export-cdn": "node tools/release-export-cdn.js",
     "release:github": "node tools/release-publish-github.js",
     "server:start": "node release-service/server.js",
-    "launcher:start": "npm --prefix launcher start",
+    "launcher:start": "node launcher/desktop-host.js",
+    "launcher:electron": "npm --prefix launcher start",
+    "launcher:install:win": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/install-windows-app.ps1",
     "launcher:dist:win": "npm --prefix launcher run dist:win",
     "test": "node tests/integration.test.js"
   }

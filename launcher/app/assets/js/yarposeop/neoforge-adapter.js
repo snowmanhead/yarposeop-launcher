@@ -147,6 +147,17 @@ function libraryDedupKey(coord) {
 }
 
 /**
+ * Seed default options.txt on first install/launch so Minecraft starts in Korean (ko_kr).
+ * Never overwrites an existing options.txt so player preferences are always preserved.
+ */
+function ensureDefaultOptionsTxt(optionsTxtPath) {
+    if (fs.existsSync(optionsTxtPath)) return false
+    fs.mkdirSync(path.dirname(optionsTxtPath), { recursive: true })
+    fs.writeFileSync(optionsTxtPath, 'lang:ko_kr\n', 'utf8')
+    return true
+}
+
+/**
  * Write a minimal valid uncompressed Minecraft NBT servers.dat with the configured 야르포섭 entry
  * so the player sees the server immediately on first launch (PDF p.3 Normal Launch step 05).
  */
@@ -462,6 +473,7 @@ class NeoForgeAdapter {
             server?.host || SERVER_HOST,
             server?.port || SERVER_PORT
         )
+        ensureDefaultOptionsTxt(this.paths.optionsTxtPath)
         if (onProgress) onProgress({ stage: 'runtime_ready', message: `NeoForge ${neoforgeVersion} 런타임 준비 완료`, percent: 100 })
         return { mcMeta, nfMeta }
     }
@@ -579,6 +591,9 @@ class NeoForgeAdapter {
             throw new Error('마인크래프트가 이미 실행 중입니다.')
         }
 
+        ensureDefaultOptionsTxt(this.paths.optionsTxtPath)
+        ensureServersDat(this.paths.serversDatPath)
+
         const spec = this.buildLaunchSpec({
             mcVersion,
             neoforgeVersion,
@@ -651,6 +666,7 @@ class NeoForgeAdapter {
 
 module.exports = {
     NeoForgeAdapter,
+    ensureDefaultOptionsTxt,
     ensureServersDat,
     evaluateRules,
     mavenCoordinateToRelPath

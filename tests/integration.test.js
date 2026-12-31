@@ -305,6 +305,14 @@ async function main() {
 
             assert.strictEqual(adapter.isRuntimeInstalled('1.21.11', '21.11.48'), true)
             assert.strictEqual(fs.existsSync(paths.serversDatPath), true, 'servers.dat must be pre-populated')
+            assert.strictEqual(fs.existsSync(paths.optionsTxtPath), true, 'options.txt must be pre-populated')
+            assert.ok(fs.readFileSync(paths.optionsTxtPath, 'utf8').includes('lang:ko_kr'), 'First-time options.txt must default to Korean (ko_kr)')
+
+            // Verify existing options.txt is NEVER overwritten
+            fs.writeFileSync(paths.optionsTxtPath, 'lang:ko_kr\nfov:0.5\n', 'utf8')
+            const { ensureDefaultOptionsTxt } = require('../launcher/app/assets/js/yarposeop/neoforge-adapter')
+            assert.strictEqual(ensureDefaultOptionsTxt(paths.optionsTxtPath), false)
+            assert.strictEqual(fs.readFileSync(paths.optionsTxtPath, 'utf8'), 'lang:ko_kr\nfov:0.5\n')
 
             const spec = adapter.buildLaunchSpec({
                 mcVersion: '1.21.11',
