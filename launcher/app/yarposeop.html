@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://mc-heads.net https://crafatar.com; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>야르포섭 런처</title>
+    <link rel="stylesheet" href="./assets/css/yarposeop.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Left Navigation Sidebar (matches reference UI) -->
+        <aside class="sidebar">
+            <div class="sidebar-logo-wrap">
+                <img src="./assets/images/app-icon.png" alt="야르포섭" class="sidebar-logo" />
+            </div>
+
+            <nav class="sidebar-nav" aria-label="주 메뉴">
+                <button class="nav-item active" data-nav="home">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3 10.6V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.4L12 3.2z"/></svg>
+                    <span>홈</span>
+                </button>
+                <button class="nav-item" data-nav="news">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                    <span>공지사항</span>
+                </button>
+                <button class="nav-item" data-nav="status">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                    <span>서버 상태</span>
+                </button>
+                <button class="nav-item" data-nav="settings">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>설정</span>
+                </button>
+                <button class="nav-item" data-nav="support">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    <span>고객지원</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="btn-sidebar-account" class="account-sidebar-btn" title="Microsoft 계정 로그인/관리">
+                    <span class="account-dot" id="account-dot"></span>
+                    <span class="account-sidebar-text" id="account-name">Microsoft 로그인</span>
+                </button>
+
+                <button id="btn-sidebar-discord" class="discord-btn" title="야르포섭 공식 Discord 참여">
+                    <span class="discord-left">
+                        <svg class="discord-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13 12.3 12.3 0 0 1-1.87.9.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+                        <span>Discord</span>
+                    </span>
+                    <span class="discord-arrow">→</span>
+                </button>
+
+                <div class="sidebar-version" id="sidebar-version">v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- Right Workspace -->
+        <div class="workspace">
+            <!-- Minimal Light Window Bar -->
+            <header class="topbar">
+                <div class="topbar-drag-area"></div>
+                <div class="topbar-controls">
+                    <button id="btn-refresh" class="win-btn" title="상태 및 업데이트 새로고침" aria-label="새로고침">↻</button>
+                    <button id="win-min" class="win-btn" title="최소화">—</button>
+                    <button id="win-max" class="win-btn" title="최대화">□</button>
+                    <button id="win-close" class="win-btn win-close" title="닫기">✕</button>
+                </div>
+            </header>
+
+            <!-- Global Alert Banner (Offline / Maintenance / Blocking Error) -->
+            <div id="global-banner" class="global-banner hidden">
+                <span id="global-banner-badge" class="banner-badge">알림</span>
+                <span id="global-banner-text" class="banner-text"></span>
+                <button id="global-banner-action" class="banner-action hidden"></button>
+            </div>
+
+            <main class="main-scroll">
+                <!-- SCREEN 1: HOME DASHBOARD -->
+                <section id="screen-home" class="screen active">
+                    <div class="home-top-row">
+                        <!-- Hero Banner Card with Server Cover (Image #2) -->
+                        <div class="card hero-banner">
+                            <div class="hero-rays"></div>
+                            <div class="hero-text-col">
+                                <h1 class="hero-title" id="hero-slide-title">
+                                    <span class="accent-gold">야르포섭</span>에 오신 것을<br>환영합니다!
+                                </h1>
+                                <p class="hero-desc" id="hero-slide-desc">
+                                    지금 바로 서버에 접속하고,<br>새로운 모험을 시작해보세요!
+                                </p>
+                                <div class="hero-dots" id="hero-dots" role="tablist" aria-label="배너 슬라이드">
+                                    <button class="hero-dot active" data-slide="0" aria-label="슬라이드 1"></button>
+                                    <button class="hero-dot" data-slide="1" aria-label="슬라이드 2"></button>
+                                    <button class="hero-dot" data-slide="2" aria-label="슬라이드 3"></button>
+                                </div>
+                            </div>
+                            <div class="hero-art-col">
+                                <img src="./assets/images/server-cover.jpg" alt="야르포섭 서버 표지" class="hero-cover-img" />
+                            </div>
+                        </div>
+
+                        <!-- Server Status + Primary Play Card -->
+                        <div class="card status-play-card">
+                            <div class="sp-status-row">
+                                <span id="home-server-dot" class="status-dot offline"></span>
+                                <span id="home-server-label" class="sp-status-text">서버 확인 중</span>
+                            </div>
+
+                            <div class="sp-metrics-row">
+                                <span class="sp-metric">
+                                    <svg class="mini-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                    <strong id="home-players-label">-- / --</strong>
+                                </span>
+                                <span class="sp-metric ping-metric">
+                                    <svg class="mini-svg ping-svg" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3" height="6" rx="1"/><rect x="8.5" y="10" width="3" height="10" rx="1"/><rect x="14" y="6" width="3" height="14" rx="1"/><rect x="19.5" y="3" width="3" height="17" rx="1" opacity="0.35"/></svg>
+                                    <span id="home-latency-label">--ms</span>
+                                </span>
+                            </div>
+
+                            <div class="sp-divider"></div>
+
+                            <ul class="sp-specs">
+                                <li>
+                                    <svg class="spec-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.2L18.6 8 12 11.7 5.4 8 12 4.2zM5 9.8l6 3.4v6.5l-6-3.3V9.8zm8 9.9v-6.5l6-3.4v6.6l-6 3.3z"/></svg>
+                                    <span>Minecraft <strong id="home-mc-ver">1.21.11</strong></span>
+                                </li>
+                                <li>
+                                    <svg class="spec-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54A.49.49 0 0 0 13.9 2h-3.8a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.7 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.82 14.52a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.61.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.8c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96c.22.08.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+                                    <span>NeoForge <strong id="home-nf-ver">21.11.48</strong></span>
+                                </li>
+                                <li>
+                                    <svg class="spec-svg" viewBox="0 0 24 24" fill="currentColor"><path d="m21.41 11.58-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.83 0l7-7a2 2 0 0 0 0-2.84zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg>
+                                    <span>모드팩 <strong id="home-modpack-ver">v1.0.0</strong></span>
+                                </li>
+                            </ul>
+
+                            <button id="btn-primary-cta" class="primary-cta" disabled>
+                                <span id="primary-cta-icon" class="cta-icon">▶</span>
+                                <span id="primary-cta-label">검사 중</span>
+                            </button>
+
+                            <div id="primary-cta-hint" class="cta-hint">클라이언트 상태를 확인하고 있습니다...</div>
+
+                            <div id="progress-panel" class="progress-panel hidden">
+                                <div class="progress-meta">
+                                    <span id="progress-message">준비 중...</span>
+                                    <span id="progress-percent">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Row: 공지사항 + 빠른 메뉴 -->
+                    <div class="home-mid-row">
+                        <div class="card notices-card">
+                            <div class="card-head">
+                                <div class="card-head-title">
+                                    <span class="head-icon gold-icon">📣</span>
+                                    <h3>공지사항</h3>
+                                </div>
+                                <button class="more-link" data-nav="news">더보기 →</button>
+                            </div>
+                            <div id="home-notices-list" class="home-notices-list">
+                                <div class="muted small">공지사항을 불러오는 중입니다...</div>
+                            </div>
+                        </div>
+
+                        <div class="card quick-menu-card">
+                            <div class="card-head">
+                                <div class="card-head-title">
+                                    <span class="head-icon gold-icon">⚡</span>
+                                    <h3>빠른 메뉴</h3>
+                                </div>
+                            </div>
+                            <div class="quick-grid">
+                                <button id="qm-verify" class="quick-tile">
+                                    <svg class="quick-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                                    <span>파일 검사</span>
+                                </button>
+                                <button id="qm-update" class="quick-tile">
+                                    <svg class="quick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                                    <span>업데이트</span>
+                                </button>
+                                <button id="qm-logs" class="quick-tile">
+                                    <svg class="quick-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                                    <span>로그 보기</span>
+                                </button>
+                                <button id="qm-support" class="quick-tile" data-nav="support">
+                                    <svg class="quick-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m4.9 4.9 4.6 4.6"/><path d="m14.5 14.5 4.6 4.6"/><path d="m19.1 4.9-4.6 4.6"/><path d="m9.5 14.5-4.6 4.6"/></svg>
+                                    <span>지원 센터</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Dark Accent Banner (matches Image #1) -->
+                    <div class="footer-banner" id="btn-footer-copy" title="클릭하여 서버 주소(yar.mcv.kr) 복사">
+                        <div class="footer-banner-left">
+                            <span class="pokeball-badge" aria-hidden="true">
+                                <svg viewBox="0 0 36 36" width="32" height="32">
+                                    <circle cx="18" cy="18" r="16" fill="#fff" stroke="#232734" stroke-width="2.5"/>
+                                    <path d="M2 18a16 16 0 0 1 32 0Z" fill="#ef4444" stroke="#232734" stroke-width="2.5"/>
+                                    <line x1="2" y1="18" x2="34" y2="18" stroke="#232734" stroke-width="2.8"/>
+                                    <circle cx="18" cy="18" r="5" fill="#fff" stroke="#232734" stroke-width="2.5"/>
+                                </svg>
+                            </span>
+                            <span class="footer-banner-text">
+                                <strong class="gold">야르포섭</strong>과 함께하는 즐거운 마인크래프트!
+                            </span>
+                        </div>
+                        <div class="footer-banner-right">
+                            <span class="server-addr-chip mono" id="footer-server-addr">yar.mcv.kr</span>
+                        </div>
+                        <div class="footer-swoosh"></div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 2: NEWS -->
+                <section id="screen-news" class="screen">
+                    <div class="screen-header">
+                        <div>
+                            <h2>공지사항</h2>
+                            <p class="muted">점검 안내, 패치 노트, 신규 콘텐츠 및 이벤트 소식</p>
+                        </div>
+                        <div id="news-links" class="chip-row"></div>
+                    </div>
+                    <div id="news-list" class="news-list"></div>
+                </section>
+
+                <!-- SCREEN 3: SERVER STATUS -->
+                <section id="screen-status" class="screen">
+                    <div class="screen-header">
+                        <div>
+                            <h2>서버 상태</h2>
+                            <p class="muted">실시간 서버 연결 상태, 접속 인원 및 고정 모드팩 버전 정보</p>
+                        </div>
+                        <button id="btn-status-refresh" class="secondary-btn">상태 다시 확인</button>
+                    </div>
+
+                    <div id="status-maintenance-box" class="maintenance-box hidden">
+                        <strong id="status-maint-title">서버 점검 중</strong>
+                        <p id="status-maint-msg"></p>
+                    </div>
+
+                    <div class="card status-cover-card">
+                        <img src="./assets/images/server-cover.jpg" alt="야르포섭 서버 표지" class="status-cover-img" />
+                        <div class="status-cover-meta">
+                            <div class="status-cover-badge">OFFICIAL SERVER</div>
+                            <h3>야르포섭 (Yarposeop)</h3>
+                            <p class="muted small">Minecraft 1.21.11 · NeoForge 21.11.48 · Cobblemon &amp; 커스텀 콘텐츠</p>
+                            <div class="btn-group top-gap">
+                                <button id="btn-copy-address" class="gold-btn mono">yar.mcv.kr 주소 복사</button>
+                                <button id="btn-status-discord" class="secondary-btn">공식 Discord 열기</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-grid">
+                        <div class="card stat-card">
+                            <div class="stat-label">연결 상태</div>
+                            <div class="stat-value" id="st-online">확인 중</div>
+                            <div class="stat-sub" id="st-latency">응답 속도: -- ms</div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-label">접속 플레이어</div>
+                            <div class="stat-value" id="st-players">-- / --</div>
+                            <div class="stat-sub" id="st-motd">서버 정보 확인 중</div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-label">서버 주소</div>
+                            <div class="stat-value mono" id="st-address">yar.mcv.kr</div>
+                            <div class="stat-sub" id="st-maint-badge">정상 운영</div>
+                        </div>
+                    </div>
+
+                    <div class="card version-card">
+                        <h3>고정 배포 버전 명세</h3>
+                        <div class="kv-grid cols-4">
+                            <div class="kv-item">
+                                <span class="kv-label">Minecraft</span>
+                                <span class="kv-val mono" id="st-mc">1.21.11</span>
+                            </div>
+                            <div class="kv-item">
+                                <span class="kv-label">NeoForge</span>
+                                <span class="kv-val mono" id="st-nf">21.11.48</span>
+                            </div>
+                            <div class="kv-item">
+                                <span class="kv-label">Modpack Release</span>
+                                <span class="kv-val mono" id="st-modpack">--</span>
+                            </div>
+                            <div class="kv-item">
+                                <span class="kv-label">Java Runtime</span>
+                                <span class="kv-val mono" id="st-java">Java 21</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 4: SETTINGS -->
+                <section id="screen-settings" class="screen">
+                    <div class="screen-header">
+                        <div>
+                            <h2>설정</h2>
+                            <p class="muted">Microsoft 계정, 독립 게임 폴더, 메모리, Java 런타임 및 실행 옵션</p>
+                        </div>
+                        <button id="btn-save-settings" class="gold-btn">설정 저장</button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="card setting-card">
+                            <h3>Microsoft 계정</h3>
+                            <p class="muted small">공식 Microsoft OAuth 인증만 사용하며 비밀번호를 수집하거나 저장하지 않습니다.</p>
+                            <div class="setting-row">
+                                <div id="settings-account-info" class="mono">로그인되지 않음</div>
+                                <div class="btn-group">
+                                    <button id="btn-settings-login" class="gold-btn">Microsoft 로그인</button>
+                                    <button id="btn-settings-logout" class="secondary-btn hidden">로그아웃</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card setting-card">
+                            <h3>독립 게임 디렉터리</h3>
+                            <p class="muted small">표준 .minecraft 폴더와 완전히 분리되어 타 런처와 충돌하지 않습니다.</p>
+                            <div class="input-row">
+                                <input type="text" id="input-data-root" class="text-input mono" readonly />
+                                <button id="btn-pick-dir" class="secondary-btn">변경</button>
+                                <button id="btn-open-instance" class="secondary-btn">폴더 열기</button>
+                            </div>
+                            <div class="muted tiny mono" id="settings-instance-path"></div>
+                        </div>
+
+                        <div class="card setting-card">
+                            <h3>메모리 할당 (RAM)</h3>
+                            <div class="slider-group">
+                                <label>최소 메모리: <strong id="label-min-ram">4096 MB</strong></label>
+                                <input type="range" id="range-min-ram" min="2048" max="12288" step="512" value="4096" />
+                            </div>
+                            <div class="slider-group">
+                                <label>최대 메모리: <strong id="label-max-ram">6144 MB</strong></label>
+                                <input type="range" id="range-max-ram" min="2048" max="16384" step="512" value="6144" />
+                            </div>
+                        </div>
+
+                        <div class="card setting-card">
+                            <h3>Java 런타임 (Java 21 64-bit)</h3>
+                            <div class="muted small" id="java-status-text">Java 런타임 감지 중...</div>
+                            <div class="input-row">
+                                <input type="text" id="input-java-path" class="text-input mono" placeholder="auto" />
+                                <button id="btn-pick-java" class="secondary-btn">찾아보기</button>
+                                <button id="btn-auto-java" class="secondary-btn">자동 감지</button>
+                            </div>
+                            <div class="btn-group top-gap">
+                                <button id="btn-install-java" class="secondary-btn">Java 21 자동 설치 (Temurin)</button>
+                            </div>
+                        </div>
+
+                        <div class="card setting-card">
+                            <h3>게임 창 모드</h3>
+                            <div class="inline-fields">
+                                <label>너비 <input type="number" id="input-win-w" class="num-input" value="1280" min="640" /></label>
+                                <label>높이 <input type="number" id="input-win-h" class="num-input" value="720" min="480" /></label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-fullscreen" /> 전체 화면
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="card setting-card">
+                            <h3>런처 동작 및 배포 서버</h3>
+                            <div class="field-stack">
+                                <label>게임 실행 시 런처 동작
+                                    <select id="select-launch-behavior" class="select-input">
+                                        <option value="minimize">최소화</option>
+                                        <option value="hide">숨기기 (종료 시 복원)</option>
+                                        <option value="keep">유지</option>
+                                    </select>
+                                </label>
+                                <label>릴리즈 서비스 URL (HTTPS 권장 / 로컬 테스트 가능)
+                                    <input type="text" id="input-release-url" class="text-input mono" />
+                                </label>
+                            </div>
+                            <div class="btn-group top-gap">
+                                <button id="btn-settings-repair" class="secondary-btn">클라이언트 복구 실행</button>
+                                <button id="btn-check-launcher-update" class="secondary-btn">런처 업데이트 확인</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 5: SUPPORT -->
+                <section id="screen-support" class="screen">
+                    <div class="screen-header">
+                        <div>
+                            <h2>고객지원 및 진단</h2>
+                            <p class="muted">로그 확인, 진단 번들 내보내기, 파일 복구 및 공식 Discord 지원</p>
+                        </div>
+                    </div>
+
+                    <div class="support-grid">
+                        <div class="card support-card">
+                            <h3>로그 및 진단 번들</h3>
+                            <p class="muted small">
+                                진단 번들은 인증 토큰·비밀번호 등 민감 정보를 자동 제거한 뒤 사용자가 직접 저장한 ZIP으로만 생성됩니다.
+                                절대 자동으로 외부에 업로드되지 않습니다.
+                            </p>
+                            <div class="btn-group top-gap">
+                                <button id="btn-open-logs" class="gold-btn">로그 열기</button>
+                                <button id="btn-export-bundle" class="secondary-btn">로그 내보내기 (ZIP)</button>
+                            </div>
+                            <div id="export-result" class="muted small top-gap"></div>
+                        </div>
+
+                        <div class="card support-card">
+                            <h3>클라이언트 복구 도구</h3>
+                            <p class="muted small">
+                                손상되거나 누락된 필수 모드·설정·NeoForge 파일을 SHA-256 기준으로 검사하고 복구합니다.
+                                플레이어 월드(saves)는 보존됩니다.
+                            </p>
+                            <div class="btn-group top-gap">
+                                <button id="btn-support-repair" class="gold-btn">무결성 검사 / 복구</button>
+                                <button id="btn-support-reset" class="danger-btn">인스턴스 초기화</button>
+                            </div>
+                        </div>
+
+                        <div class="card support-card full-span">
+                            <h3>현재 런타임 진단 요약</h3>
+                            <div class="kv-grid cols-4">
+                                <div class="kv-item">
+                                    <span class="kv-label">런처 버전</span>
+                                    <span class="kv-val mono" id="sup-launcher-ver">1.0.0</span>
+                                </div>
+                                <div class="kv-item">
+                                    <span class="kv-label">설치 릴리즈 ID</span>
+                                    <span class="kv-val mono" id="sup-release-id">--</span>
+                                </div>
+                                <div class="kv-item">
+                                    <span class="kv-label">Minecraft / NeoForge</span>
+                                    <span class="kv-val mono" id="sup-mc-nf">--</span>
+                                </div>
+                                <div class="kv-item">
+                                    <span class="kv-label">Java 런타임</span>
+                                    <span class="kv-val mono" id="sup-java">--</span>
+                                </div>
+                            </div>
+                            <div id="sup-last-error" class="error-box hidden"></div>
+                            <div class="btn-group top-gap">
+                                <button id="btn-support-community" class="discord-cta-btn">야르포섭 공식 Discord 지원 채널 열기</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="./assets/js/renderer/yarposeop-ui.js"></script>
+</body>
+</html>

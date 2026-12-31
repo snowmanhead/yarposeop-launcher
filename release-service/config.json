@@ -1,0 +1,27 @@
+{
+  "host": "0.0.0.0",
+  "port": 8787,
+  "publicBaseUrl": "http://127.0.0.1:8787",
+  "storageDir": "./storage",
+  "tls": {
+    "enabled": false,
+    "keyPath": "",
+    "certPath": ""
+  },
+  "minecraftServer": {
+    "name": "야르포섭",
+    "host": "yar.mcv.kr",
+    "port": 25565,
+    "pingCacheMs": 15000,
+    "pingTimeoutMs": 4500
+  },
+  "defaults": {
+    "minecraft": "1.21.11",
+    "neoforge": "21.11.48",
+    "java": 21
+  },
+  "sourcePaths": {
+    "clientModpackDir": "C:\\Users\\chae\\Desktop\\inclusionmodpack",
+    "serverConfigDir": "C:\\Users\\chae\\Desktop\\mincrafttechserver\\config"
+  }
+}

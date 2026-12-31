@@ -1,0 +1,36 @@
+appId: 'kr.mcv.yar.launcher'
+productName: 'Yarposeop Launcher'
+artifactName: 'Yarposeop-Launcher-Setup-${version}-x64.${ext}'
+
+copyright: 'Copyright © 2026 야르포섭 (Yarposeop) | Helios Launcher Foundation'
+
+asar: true
+compression: 'normal'
+
+files:
+  - 'index.js'
+  - 'app/**/*'
+  - 'package.json'
+  - '!{dist,.gitignore,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
+
+win:
+  target:
+    - target: 'nsis'
+      arch:
+        - 'x64'
+  icon: 'build/icon.ico'
+  # Set signAndEditExecutable: true when building on CI or Windows Developer Mode with a code-signing certificate
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: '야르포섭 런처'
+
+directories:
+  buildResources: 'build'
+  output: 'dist'

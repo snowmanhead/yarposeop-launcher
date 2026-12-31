@@ -1,0 +1,169 @@
+{
+    "shop_id":  "vanity_cosmetic_shop",
+    "title":  "치장 상점",
+    "categories":  [
+                       {
+                           "id":  "armor_gacha",
+                           "name":  "방어구 치장 뽑기",
+                           "icon":  "armourvanity:gacha_head",
+                           "sort_order":  1
+                       },
+                       {
+                           "id":  "weapon_gacha",
+                           "name":  "무기·도구 치장 뽑기",
+                           "icon":  "armourvanity:gacha_sword",
+                           "sort_order":  2
+                       },
+                       {
+                           "id":  "special_gacha",
+                           "name":  "특수 치장 뽑기",
+                           "icon":  "deathchest:gacha_deathchest",
+                           "sort_order":  3
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "gacha_head",
+                         "category":  "armor_gacha",
+                         "item":  "armourvanity:gacha_head",
+                         "display_name":  "머리 치장 뽑기",
+                         "price":  90000,
+                         "sell_price":  18000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "머리 부위 치장 아이템 랜덤 뽑기",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_chest",
+                         "category":  "armor_gacha",
+                         "item":  "armourvanity:gacha_chest",
+                         "display_name":  "상의 치장 뽑기",
+                         "price":  90000,
+                         "sell_price":  18000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "상의 부위 치장 아이템 랜덤 뽑기",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_legs",
+                         "category":  "armor_gacha",
+                         "item":  "armourvanity:gacha_legs",
+                         "display_name":  "하의 치장 뽑기",
+                         "price":  90000,
+                         "sell_price":  18000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "하의 부위 치장 아이템 랜덤 뽑기",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_feet",
+                         "category":  "armor_gacha",
+                         "item":  "armourvanity:gacha_feet",
+                         "display_name":  "신발 치장 뽑기",
+                         "price":  90000,
+                         "sell_price":  18000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신발 부위 치장 아이템 랜덤 뽑기",
+                         "sort_order":  4,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_cape",
+                         "category":  "armor_gacha",
+                         "item":  "armourvanity:gacha_cape",
+                         "display_name":  "망토 치장 뽑기",
+                         "price":  120000,
+                         "sell_price":  24000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "망토 부위 치장 아이템 랜덤 뽑기",
+                         "sort_order":  5,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_sword",
+                         "category":  "weapon_gacha",
+                         "item":  "armourvanity:gacha_sword",
+                         "display_name":  "검 치장 뽑기",
+                         "price":  120000,
+                         "sell_price":  24000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "검 외형 치장 아이템 랜덤 뽑기",
+                         "sort_order":  6,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_shield",
+                         "category":  "weapon_gacha",
+                         "item":  "armourvanity:gacha_shield",
+                         "display_name":  "방패 치장 뽑기",
+                         "price":  120000,
+                         "sell_price":  24000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "방패 외형 치장 아이템 랜덤 뽑기",
+                         "sort_order":  7,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_bow",
+                         "category":  "weapon_gacha",
+                         "item":  "armourvanity:gacha_bow",
+                         "display_name":  "활 치장 뽑기",
+                         "price":  120000,
+                         "sell_price":  24000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "활 외형 치장 아이템 랜덤 뽑기",
+                         "sort_order":  8,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_pickaxe",
+                         "category":  "weapon_gacha",
+                         "item":  "armourvanity:gacha_pickaxe",
+                         "display_name":  "곡괭이 치장 뽑기",
+                         "price":  108000,
+                         "sell_price":  21600,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "곡괭이 외형 치장 아이템 랜덤 뽑기",
+                         "sort_order":  9,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_axe",
+                         "category":  "weapon_gacha",
+                         "item":  "armourvanity:gacha_axe",
+                         "display_name":  "도끼 치장 뽑기",
+                         "price":  108000,
+                         "sell_price":  21600,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "도끼 외형 치장 아이템 랜덤 뽑기",
+                         "sort_order":  10,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "gacha_deathchest",
+                         "category":  "special_gacha",
+                         "item":  "deathchest:gacha_deathchest",
+                         "display_name":  "시체상자 외형 뽑기",
+                         "price":  120000,
+                         "sell_price":  24000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "시체상자(관) 외형 스킨 15종 랜덤 뽑기",
+                         "sort_order":  11,
+                         "enabled":  true
+                     }
+                 ]
+}

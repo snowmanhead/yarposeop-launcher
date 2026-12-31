@@ -1,0 +1,19 @@
+{
+  "name": "yarposeop-launcher-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "야르포섭 (Yarposeop) Dedicated Minecraft NeoForge Launcher, Release Service, and Administrator CLI",
+  "scripts": {
+    "keys:generate": "node tools/generate-keys.js",
+    "release:build": "node tools/release-build.js",
+    "release:promote": "node tools/release-promote.js",
+    "release:rollback": "node tools/release-rollback.js",
+    "release:maintenance": "node tools/release-maintenance.js",
+    "release:export-cdn": "node tools/release-export-cdn.js",
+    "release:github": "node tools/release-publish-github.js",
+    "server:start": "node release-service/server.js",
+    "launcher:start": "npm --prefix launcher start",
+    "launcher:dist:win": "npm --prefix launcher run dist:win",
+    "test": "node tests/integration.test.js"
+  }
+}

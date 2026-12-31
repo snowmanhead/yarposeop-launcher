@@ -1,0 +1,12 @@
+node_modules/
+launcher/node_modules/
+launcher/dist/
+release-service/keys/release-private.pem
+release-service/storage/releases/
+release-service/storage/channels/
+release-service/storage/github-assets/
+cdn-export/
+tmp-cdn-verify/
+*.log
+.DS_Store
+Thumbs.db

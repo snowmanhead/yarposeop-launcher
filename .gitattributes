@@ -1,0 +1,2 @@
+# Preserve exact byte sequences for signed manifests, channel pointers, and SHA-256 verified config files
+distribution/** -text
