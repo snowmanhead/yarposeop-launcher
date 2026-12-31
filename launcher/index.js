@@ -453,7 +453,7 @@ function openMicrosoftOAuthWindow() {
 
         let finished = false
         msAuthWindow = new BrowserWindow({
-            title: '야르포섭 런처 — Microsoft 로그인',
+            title: '야르런처 — Microsoft 로그인',
             backgroundColor: '#0F172A',
             width: 520,
             height: 640,
@@ -574,7 +574,7 @@ function registerIpcHandlers() {
     })
     ipcMain.handle('settings:pick-dir', async () => {
         const res = await dialog.showOpenDialog(mainWindow, {
-            title: '야르포섭 런처 데이터 폴더 선택 (.minecraft 외 독립 폴더)',
+            title: '야르런처 데이터 폴더 선택 (.minecraft 외 독립 폴더)',
             properties: ['openDirectory', 'createDirectory']
         })
         if (res.canceled || !res.filePaths[0]) return null

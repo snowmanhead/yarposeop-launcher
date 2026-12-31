@@ -1,6 +1,6 @@
 appId: 'kr.mcv.yar.launcher'
-productName: '야르포섭 런처'
-artifactName: 'Yarposeop-Launcher-Setup-${version}-x64.${ext}'
+productName: '야르런처'
+artifactName: 'YarLauncher-Setup-${version}-x64.${ext}'
 
 copyright: 'Copyright © 2026 야르포섭 (Yarposeop) | Helios Launcher Foundation'
 
@@ -35,8 +35,8 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: 'always'
   createStartMenuShortcut: true
-  shortcutName: '야르포섭 런처'
-  uninstallDisplayName: '야르포섭 런처'
+  shortcutName: '야르런처'
+  uninstallDisplayName: '야르런처'
   installerIcon: 'build/icon.ico'
   uninstallerIcon: 'build/icon.ico'
   installerHeaderIcon: 'build/icon.ico'

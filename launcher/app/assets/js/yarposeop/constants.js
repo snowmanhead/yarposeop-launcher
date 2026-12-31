@@ -3,7 +3,7 @@
 const PUBLIC_KEY_PEM = require('./public-key')
 
 module.exports = {
-    APP_NAME: '야르포섭 런처',
+    APP_NAME: '야르런처',
     APP_ID: 'kr.mcv.yar.launcher',
     BRAND_SHORT: '야르포섭',
     INSTANCE_ID: 'yarposeop',

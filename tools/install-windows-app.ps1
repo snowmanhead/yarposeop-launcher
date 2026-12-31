@@ -15,7 +15,7 @@ $launcherSrc = Join-Path $SourceRoot 'launcher'
 $installBase = Join-Path $env:LOCALAPPDATA 'YarposeopLauncher'
 $appInstallDir = Join-Path $installBase 'app'
 
-Write-Host '=== 야르포섭 런처 Windows 앱 설치 ===' -ForegroundColor Cyan
+Write-Host '=== 야르런처 Windows 앱 설치 ===' -ForegroundColor Cyan
 
 # 1. Verify signed Node.js runtime exists
 $nodeCmd = Get-Command node.exe -ErrorAction SilentlyContinue
@@ -68,7 +68,9 @@ $launchArgs = "-NoProfile -WindowStyle Hidden -Command `"Start-Process -WindowSt
 $wsh = New-Object -ComObject WScript.Shell
 
 $startMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
-$startShortcutPath = Join-Path $startMenuDir '야르포섭 런처.lnk'
+$oldStartShortcut = Join-Path $startMenuDir '야르포섭 런처.lnk'
+if (Test-Path $oldStartShortcut) { Remove-Item $oldStartShortcut -Force }
+$startShortcutPath = Join-Path $startMenuDir '야르런처.lnk'
 $sc = $wsh.CreateShortcut($startShortcutPath)
 $sc.TargetPath = $pwshExe
 $sc.Arguments = $launchArgs
@@ -81,7 +83,9 @@ Write-Host "[3/5] 시작 메뉴(모든 앱) 등록 완료: $startShortcutPath"
 
 # 4. Create Desktop shortcut
 if (-not $NoDesktopShortcut) {
-    $desktopShortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) '야르포섭 런처.lnk'
+    $oldDesktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) '야르포섭 런처.lnk'
+    if (Test-Path $oldDesktopShortcut) { Remove-Item $oldDesktopShortcut -Force }
+    $desktopShortcutPath = Join-Path ([Environment]::GetFolderPath('Desktop')) '야르런처.lnk'
     $dsc = $wsh.CreateShortcut($desktopShortcutPath)
     $dsc.TargetPath = $pwshExe
     $dsc.Arguments = $launchArgs
@@ -99,7 +103,7 @@ New-Item -Path $regPath -Force | Out-Null
 $pkg = Get-Content (Join-Path $appInstallDir 'package.json') -Raw | ConvertFrom-Json
 $uninstallScript = Join-Path $appInstallDir 'uninstall-windows-app.ps1'
 
-Set-ItemProperty -Path $regPath -Name 'DisplayName' -Value '야르포섭 런처'
+Set-ItemProperty -Path $regPath -Name 'DisplayName' -Value '야르런처'
 Set-ItemProperty -Path $regPath -Name 'DisplayVersion' -Value $pkg.version
 Set-ItemProperty -Path $regPath -Name 'Publisher' -Value '야르포섭 운영팀'
 Set-ItemProperty -Path $regPath -Name 'DisplayIcon' -Value $iconPath
@@ -111,4 +115,4 @@ Set-ItemProperty -Path $regPath -Name 'UninstallString' -Value "`"$pwshExe`" -No
 
 Write-Host '[5/5] Windows 설치된 앱 목록 등록 완료!' -ForegroundColor Green
 Write-Host ''
-Write-Host '설치가 완료되었습니다! Windows 시작 메뉴 -> 모든 앱 또는 바탕 화면에서 "야르포섭 런처"를 실행해 보세요.' -ForegroundColor Yellow
+Write-Host '설치가 완료되었습니다! Windows 시작 메뉴 -> 모든 앱 또는 바탕 화면에서 "야르런처"를 실행해 보세요.' -ForegroundColor Yellow

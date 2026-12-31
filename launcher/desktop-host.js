@@ -715,7 +715,7 @@ function createDesktopServer() {
                 }
                 if (pathname === '/api/pick-dir') {
                     const selected = await runPowerShellDialog(
-                        'Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; $d.Description = "야르포섭 런처 데이터 폴더 선택"; if($d.ShowDialog() -eq "OK"){ $d.SelectedPath }'
+                        'Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; $d.Description = "야르런처 데이터 폴더 선택"; if($d.ShowDialog() -eq "OK"){ $d.SelectedPath }'
                     )
                     return sendJson(res, 200, { path: selected })
                 }

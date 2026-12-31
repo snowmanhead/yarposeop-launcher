@@ -6,8 +6,8 @@
 $ErrorActionPreference = 'SilentlyContinue'
 
 $appInstallDir = Join-Path $env:LOCALAPPDATA 'YarposeopLauncher\app'
-$startShortcut = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\야르포섭 런처.lnk'
-$desktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) '야르포섭 런처.lnk'
+$startShortcut = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\야르런처.lnk'
+$desktopShortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) '야르런처.lnk'
 $regPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\YarposeopLauncher'
 
 if (Test-Path $startShortcut) { Remove-Item $startShortcut -Force }
