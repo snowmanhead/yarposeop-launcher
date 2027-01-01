@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "release": "1.0.5",
-  "previousRelease": "1.0.4",
-  "manifestUrl": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.5/manifest.json",
-  "manifestSha256": "5b9b2e71ed2b66d0ac9b76b4d24d4e5883227e0f7c56538eecbb02ea5fca9745",
+  "release": "1.0.6",
+  "previousRelease": "1.0.5",
+  "manifestUrl": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.6/manifest.json",
+  "manifestSha256": "7685186574ded977fb728e03b5b588ec3f2848d97b3e515eef2155e17c2525be",
   "minecraft": "1.21.11",
   "neoforge": "21.11.48",
   "java": 21,
-  "promotedAt": "2027-01-01T06:00:42.571Z",
+  "promotedAt": "2027-01-01T06:32:26.163Z",
   "history": [
     {
       "release": "1.0.0",
@@ -29,8 +29,12 @@
     {
       "release": "1.0.4",
       "replacedAt": "2027-01-01T06:00:42.571Z"
+    },
+    {
+      "release": "1.0.5",
+      "replacedAt": "2027-01-01T06:32:26.163Z"
     }
   ],
   "signatureAlgorithm": "ed25519",
-  "signature": "9+Cm7JmXxPOqPhmMEmX4cIDMKWJw9pg7Hb8s1WflbAfwv975+uBUV0c9w9sQKMTh10DnNWHDmMABW0R3EdGgCg=="
+  "signature": "W/ZhVugGc3fxs61nGYQQRrn75vGj8uRQo+Pmqs4x1Q2MPg8znlEpmZSKrqRSPnOzCNgTyyRCkNWIXd2uUFEfBA=="
 }

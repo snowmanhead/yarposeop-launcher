@@ -1,0 +1,24 @@
+#Default coin balance given to new players.
+# Default: 5000
+# Range: 0 ~ 1000000000000
+startingBalance = 5000
+#Display name of the shop currency.
+currencyName = "코인"
+#Maximum distance in blocks a player can be from a shopkeeper NPC while purchasing.
+# Default: 8.0
+# Range: 2.0 ~ 64.0
+npcInteractionRange = 8.0
+#Default shop ID used when spawning a shopkeeper without specifying one.
+defaultShopId = "general_shop"
+#Coin cost per vertical block when expanding a boundary via NPC (default: 100).
+# Default: 100
+# Range: 0 ~ 1000000000
+boundaryExpandCostPerBlock = 100
+#Coin payout per Pokemon level when selling to the Black Market NPC (default: 1000).
+# Default: 1000
+# Range: 1 ~ 1000000000
+blackMarketPricePerLevel = 1000
+#Multiplier applied to Pokemon held-item drop chance (e.g. 0.3 = 30% of normal drop chance).
+# Default: 0.3
+# Range: 0.0 ~ 1.0
+heldItemDropRateMultiplier = 0.3
