@@ -1,0 +1,103 @@
+{
+  "shop_id": "boundary_shop",
+  "title": "기타상점",
+  "categories": [
+    {
+      "id": "boundary",
+      "name": "경계지",
+      "icon": "capitalmod:boundary_lamp",
+      "sort_order": 1
+    },
+    {
+      "id": "return",
+      "name": "귀환",
+      "icon": "capitalmod:return_beacon",
+      "sort_order": 2
+    },
+    {
+      "id": "deathchest",
+      "name": "시체상자",
+      "icon": "deathchest:reset_ticket",
+      "sort_order": 3
+    }
+  ],
+  "products": [
+    {
+      "id": "boundary_lamp",
+      "category": "boundary",
+      "item": "capitalmod:boundary_lamp",
+      "display_name": "경계지 조명",
+      "price": 100,
+      "sell_price": 50,
+      "description": "경계지 영역을 생성하고 보호하는 핵심 램프",
+      "sort_order": 1,
+      "enabled": true
+    },
+    {
+      "id": "boundary_lever",
+      "category": "boundary",
+      "item": "capitalmod:boundary_lever",
+      "display_name": "경계지 레버",
+      "price": 150,
+      "sell_price": 75,
+      "description": "경계지 보호 설정을 제어하는 전용 레버",
+      "sort_order": 2,
+      "enabled": true
+    },
+    {
+      "id": "boundary_viewer",
+      "category": "boundary",
+      "item": "capitalmod:boundary_viewer",
+      "display_name": "경계지 투시경",
+      "price": 200,
+      "sell_price": 100,
+      "description": "손에 들고 있으면 주변 경계지 영역을 보여주는 투시경",
+      "sort_order": 3,
+      "enabled": true
+    },
+    {
+      "id": "return_beacon",
+      "category": "return",
+      "item": "capitalmod:return_beacon",
+      "display_name": "귀환신호기",
+      "price": 10000,
+      "sell_price": 0,
+      "description": "플레이어당 1개만 설치 가능하며 귀환신호석과 연동되는 귀환 거점",
+      "sort_order": 1,
+      "enabled": true
+    },
+    {
+      "id": "return_stone",
+      "category": "return",
+      "item": "capitalmod:return_stone",
+      "display_name": "귀환신호석",
+      "price": 2000,
+      "sell_price": 0,
+      "description": "우클릭 시 귀속된 플레이어의 귀환신호기 앞으로 순간이동하는 결정석",
+      "sort_order": 2,
+      "enabled": true
+    },
+    {
+      "id": "world_return_stone",
+      "category": "return",
+      "item": "capitalmod:world_return_stone",
+      "display_name": "귀환석",
+      "price": 2000,
+      "sell_price": 0,
+      "description": "우클릭 시 월드스폰으로 즉시 이동하는 귀환석",
+      "sort_order": 3,
+      "enabled": true
+    },
+    {
+      "id": "deathchest_reset_ticket",
+      "category": "deathchest",
+      "item": "deathchest:reset_ticket",
+      "display_name": "시체 상자 초기화권",
+      "price": 0,
+      "sell_price": 0,
+      "description": "사망 시 생성된 시체상자와 웨이포인트를 초기화하는 티켓 (0원 구매/판매)",
+      "sort_order": 1,
+      "enabled": true
+    }
+  ]
+}

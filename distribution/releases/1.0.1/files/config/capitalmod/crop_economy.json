@@ -1,0 +1,463 @@
+{
+    "tier1_seed_base_price":  50,
+    "tier1_fruit_base_price":  200,
+    "tier_multiplier":  1.5,
+    "unlock_sales_required":  10,
+    "enable_price_stabilizer":  true,
+    "price_floor_ratio":  0.5,
+    "price_ceiling_ratio":  2.0,
+    "crops":  [
+                  {
+                      "id":  "turnip",
+                      "name":  "순무",
+                      "tier":  1,
+                      "seed_item":  "customcrops:turnip_seeds",
+                      "fruit_item":  "customcrops:turnip",
+                      "seed_multiplier":  0.95,
+                      "fruit_multiplier":  0.95
+                  },
+                  {
+                      "id":  "daikon",
+                      "name":  "무",
+                      "tier":  1,
+                      "seed_item":  "customcrops:daikon_seeds",
+                      "fruit_item":  "customcrops:daikon",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "spinach",
+                      "name":  "시금치",
+                      "tier":  1,
+                      "seed_item":  "customcrops:spinach_seeds",
+                      "fruit_item":  "customcrops:spinach",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "cabbage",
+                      "name":  "양배추",
+                      "tier":  1,
+                      "seed_item":  "customcrops:cabbage_seeds",
+                      "fruit_item":  "customcrops:cabbage",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "napa_cabbage",
+                      "name":  "배추",
+                      "tier":  1,
+                      "seed_item":  "customcrops:napa_cabbage_seeds",
+                      "fruit_item":  "customcrops:napa_cabbage",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "green_onion",
+                      "name":  "대파",
+                      "tier":  1,
+                      "seed_item":  "customcrops:green_onion_seeds",
+                      "fruit_item":  "customcrops:green_onion",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "onion",
+                      "name":  "양파",
+                      "tier":  2,
+                      "seed_item":  "customcrops:onion_seeds",
+                      "fruit_item":  "customcrops:onion",
+                      "seed_multiplier":  0.95,
+                      "fruit_multiplier":  0.95
+                  },
+                  {
+                      "id":  "garlic",
+                      "name":  "마늘",
+                      "tier":  2,
+                      "seed_item":  "customcrops:garlic_seeds",
+                      "fruit_item":  "customcrops:garlic",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "pea",
+                      "name":  "완두콩",
+                      "tier":  2,
+                      "seed_item":  "customcrops:pea_seeds",
+                      "fruit_item":  "customcrops:pea",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "rice",
+                      "name":  "벼",
+                      "tier":  2,
+                      "seed_item":  "customcrops:rice_seeds",
+                      "fruit_item":  "customcrops:rice",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "tomato",
+                      "name":  "토마토",
+                      "tier":  2,
+                      "seed_item":  "customcrops:tomato_seeds",
+                      "fruit_item":  "customcrops:tomato",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "corn",
+                      "name":  "옥수수",
+                      "tier":  2,
+                      "seed_item":  "customcrops:corn_seeds",
+                      "fruit_item":  "customcrops:corn",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.1
+                  },
+                  {
+                      "id":  "eggplant",
+                      "name":  "가지",
+                      "tier":  3,
+                      "seed_item":  "customcrops:eggplant_seeds",
+                      "fruit_item":  "customcrops:eggplant",
+                      "seed_multiplier":  0.95,
+                      "fruit_multiplier":  0.95
+                  },
+                  {
+                      "id":  "broccoli",
+                      "name":  "브로콜리",
+                      "tier":  3,
+                      "seed_item":  "customcrops:broccoli_seeds",
+                      "fruit_item":  "customcrops:broccoli",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "chili_pepper",
+                      "name":  "고추",
+                      "tier":  3,
+                      "seed_item":  "customcrops:chili_pepper_seeds",
+                      "fruit_item":  "customcrops:chili_pepper",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "bell_pepper",
+                      "name":  "파프리카",
+                      "tier":  3,
+                      "seed_item":  "customcrops:bell_pepper_seeds",
+                      "fruit_item":  "customcrops:bell_pepper",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "asparagus",
+                      "name":  "아스파라거스",
+                      "tier":  3,
+                      "seed_item":  "customcrops:asparagus_seeds",
+                      "fruit_item":  "customcrops:asparagus",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.1
+                  },
+                  {
+                      "id":  "artichoke",
+                      "name":  "아티초크",
+                      "tier":  3,
+                      "seed_item":  "customcrops:artichoke_seeds",
+                      "fruit_item":  "customcrops:artichoke",
+                      "seed_multiplier":  1.1,
+                      "fruit_multiplier":  1.1
+                  },
+                  {
+                      "id":  "strawberry",
+                      "name":  "딸기",
+                      "tier":  4,
+                      "seed_item":  "customcrops:strawberry_seeds",
+                      "fruit_item":  "customcrops:strawberry",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "blueberry",
+                      "name":  "블루베리",
+                      "tier":  4,
+                      "seed_item":  "customcrops:blueberry_seeds",
+                      "fruit_item":  "customcrops:blueberry",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "grape",
+                      "name":  "포도",
+                      "tier":  4,
+                      "seed_item":  "customcrops:grape_seeds",
+                      "fruit_item":  "customcrops:grape",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "melon",
+                      "name":  "멜론",
+                      "tier":  4,
+                      "seed_item":  "customcrops:melon_seeds",
+                      "fruit_item":  "customcrops:melon",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "peach",
+                      "name":  "복숭아",
+                      "tier":  4,
+                      "seed_item":  "customcrops:peach_seeds",
+                      "fruit_item":  "customcrops:peach",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.1
+                  },
+                  {
+                      "id":  "orange",
+                      "name":  "오렌지",
+                      "tier":  4,
+                      "seed_item":  "customcrops:orange_seeds",
+                      "fruit_item":  "customcrops:orange",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "lemon",
+                      "name":  "레몬",
+                      "tier":  5,
+                      "seed_item":  "customcrops:lemon_seeds",
+                      "fruit_item":  "customcrops:lemon",
+                      "seed_multiplier":  0.95,
+                      "fruit_multiplier":  0.95
+                  },
+                  {
+                      "id":  "banana",
+                      "name":  "바나나",
+                      "tier":  5,
+                      "seed_item":  "customcrops:banana_seeds",
+                      "fruit_item":  "customcrops:banana",
+                      "seed_multiplier":  1.0,
+                      "fruit_multiplier":  1.0
+                  },
+                  {
+                      "id":  "mango",
+                      "name":  "망고",
+                      "tier":  5,
+                      "seed_item":  "customcrops:mango_seeds",
+                      "fruit_item":  "customcrops:mango",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.05
+                  },
+                  {
+                      "id":  "pineapple",
+                      "name":  "파인애플",
+                      "tier":  5,
+                      "seed_item":  "customcrops:pineapple_seeds",
+                      "fruit_item":  "customcrops:pineapple",
+                      "seed_multiplier":  1.05,
+                      "fruit_multiplier":  1.1
+                  },
+                  {
+                      "id":  "ginseng",
+                      "name":  "인삼",
+                      "tier":  5,
+                      "seed_item":  "customcrops:ginseng_seeds",
+                      "fruit_item":  "customcrops:ginseng",
+                      "seed_multiplier":  1.15,
+                      "fruit_multiplier":  1.15
+                  }
+              ],
+    "tools":  [
+                  {
+                      "id":  "oak_planter",
+                      "name":  "참나무 경작지",
+                      "item":  "customcrops:oak_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "spruce_planter",
+                      "name":  "가문비나무 경작지",
+                      "item":  "customcrops:spruce_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "birch_planter",
+                      "name":  "자작나무 경작지",
+                      "item":  "customcrops:birch_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "jungle_planter",
+                      "name":  "정글나무 경작지",
+                      "item":  "customcrops:jungle_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "acacia_planter",
+                      "name":  "아카시아나무 경작지",
+                      "item":  "customcrops:acacia_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "dark_oak_planter",
+                      "name":  "짙은 참나무 경작지",
+                      "item":  "customcrops:dark_oak_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "mangrove_planter",
+                      "name":  "맹그로브나무 경작지",
+                      "item":  "customcrops:mangrove_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "cherry_planter",
+                      "name":  "벚나무 경작지",
+                      "item":  "customcrops:cherry_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "bamboo_planter",
+                      "name":  "대나무 경작지",
+                      "item":  "customcrops:bamboo_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "crimson_planter",
+                      "name":  "진홍빛 경작지",
+                      "item":  "customcrops:crimson_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "warped_planter",
+                      "name":  "뒤틀린 경작지",
+                      "item":  "customcrops:warped_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "pale_oak_planter",
+                      "name":  "창백한 참나무 경작지",
+                      "item":  "customcrops:pale_oak_planter",
+                      "price":  100,
+                      "description":  "커스텀 농작물 재배용 경작지"
+                  },
+                  {
+                      "id":  "soil_surveyor",
+                      "name":  "토양 조사기",
+                      "item":  "customcrops:soil_surveyor",
+                      "price":  80,
+                      "description":  "농경지의 토양 상태를 조사하는 도구"
+                  },
+                  {
+                      "id":  "wooden_watering_can",
+                      "name":  "나무 물뿌리개",
+                      "item":  "customcrops:wooden_watering_can",
+                      "price":  800,
+                      "description":  "기본 물뿌리개"
+                  },
+                  {
+                      "id":  "wooden_sprinkler",
+                      "name":  "나무 스프링클러",
+                      "item":  "customcrops:wooden_sprinkler",
+                      "price":  320,
+                      "description":  "주변 작물에 자동으로 물을 공급"
+                  },
+                  {
+                      "id":  "stone_watering_can",
+                      "name":  "돌 물뿌리개",
+                      "item":  "customcrops:stone_watering_can",
+                      "price":  1200,
+                      "description":  "향상된 물뿌리개"
+                  },
+                  {
+                      "id":  "stone_sprinkler",
+                      "name":  "돌 스프링클러",
+                      "item":  "customcrops:stone_sprinkler",
+                      "price":  480,
+                      "description":  "향상된 스프링클러"
+                  },
+                  {
+                      "id":  "copper_watering_can",
+                      "name":  "구리 물뿌리개",
+                      "item":  "customcrops:copper_watering_can",
+                      "price":  1800,
+                      "description":  "구리 물뿌리개"
+                  },
+                  {
+                      "id":  "copper_sprinkler",
+                      "name":  "구리 스프링클러",
+                      "item":  "customcrops:copper_sprinkler",
+                      "price":  720,
+                      "description":  "구리 스프링클러"
+                  },
+                  {
+                      "id":  "iron_watering_can",
+                      "name":  "철 물뿌리개",
+                      "item":  "customcrops:iron_watering_can",
+                      "price":  2500,
+                      "description":  "철 물뿌리개"
+                  },
+                  {
+                      "id":  "iron_sprinkler",
+                      "name":  "철 스프링클러",
+                      "item":  "customcrops:iron_sprinkler",
+                      "price":  1000,
+                      "description":  "철 스프링클러"
+                  },
+                  {
+                      "id":  "golden_watering_can",
+                      "name":  "금 물뿌리개",
+                      "item":  "customcrops:golden_watering_can",
+                      "price":  4500,
+                      "description":  "금 물뿌리개"
+                  },
+                  {
+                      "id":  "golden_sprinkler",
+                      "name":  "금 스프링클러",
+                      "item":  "customcrops:golden_sprinkler",
+                      "price":  1800,
+                      "description":  "금 스프링클러"
+                  },
+                  {
+                      "id":  "diamond_watering_can",
+                      "name":  "다이아몬드 물뿌리개",
+                      "item":  "customcrops:diamond_watering_can",
+                      "price":  7000,
+                      "description":  "고급 다이아몬드 물뿌리개"
+                  },
+                  {
+                      "id":  "diamond_sprinkler",
+                      "name":  "다이아몬드 스프링클러",
+                      "item":  "customcrops:diamond_sprinkler",
+                      "price":  2800,
+                      "description":  "고급 다이아몬드 스프링클러"
+                  },
+                  {
+                      "id":  "netherite_watering_can",
+                      "name":  "네더라이트 물뿌리개",
+                      "item":  "customcrops:netherite_watering_can",
+                      "price":  12000,
+                      "description":  "최고급 네더라이트 물뿌리개"
+                  },
+                  {
+                      "id":  "netherite_sprinkler",
+                      "name":  "네더라이트 스프링클러",
+                      "item":  "customcrops:netherite_sprinkler",
+                      "price":  4800,
+                      "description":  "최고급 네더라이트 스프링클러"
+                  }
+              ]
+}
