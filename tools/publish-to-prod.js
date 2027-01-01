@@ -50,7 +50,7 @@ function sanitizeModFileName(name) {
     return name.replace(/\s+\.jar$/i, '.jar').trim()
 }
 
-async function diffAgainstCurrentProd(modsSourceDir) {
+async function diffAgainstCurrentProd(modsSourceDir, resourcePacksDir = null) {
     const pointerPath = path.join(DIST_DIR, 'channels', 'stable.json')
     if (!fs.existsSync(pointerPath)) {
         return { currentRelease: null, added: [], modified: [], removed: [] }
@@ -59,7 +59,11 @@ async function diffAgainstCurrentProd(modsSourceDir) {
     const manifestPath = path.join(DIST_DIR, 'releases', pointer.release, 'manifest.json')
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 
-    const oldMods = new Map(manifest.files.filter((f) => f.class === 'required-mod').map((f) => [f.path, f]))
+    const oldTracked = new Map(
+        manifest.files
+            .filter((f) => f.class === 'required-mod' || String(f.path || '').startsWith('resourcepacks/'))
+            .map((f) => [f.path, f])
+    )
     const entries = fs.readdirSync(modsSourceDir, { withFileTypes: true })
         .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.jar'))
         .sort((a, b) => a.name.localeCompare(b.name))
@@ -75,12 +79,27 @@ async function diffAgainstCurrentProd(modsSourceDir) {
         const rel = `mods/${clean}`
         seen.add(rel)
         const { sha256 } = await hashFileSha256(path.join(modsSourceDir, e.name))
-        const prev = oldMods.get(rel)
+        const prev = oldTracked.get(rel)
         if (!prev) added.push(clean)
         else if (prev.sha256 !== sha256) modified.push(clean)
     }
-    for (const [k] of oldMods) {
-        if (!seen.has(k)) removed.push(path.basename(k))
+
+    if (resourcePacksDir && fs.existsSync(resourcePacksDir)) {
+        const rpEntries = fs.readdirSync(resourcePacksDir, { withFileTypes: true })
+            .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.zip'))
+            .sort((a, b) => a.name.localeCompare(b.name))
+        for (const e of rpEntries) {
+            const rel = `resourcepacks/${e.name}`
+            seen.add(rel)
+            const { sha256 } = await hashFileSha256(path.join(resourcePacksDir, e.name))
+            const prev = oldTracked.get(rel)
+            if (!prev) added.push(rel)
+            else if (prev.sha256 !== sha256) modified.push(rel)
+        }
+    }
+
+    for (const [k] of oldTracked) {
+        if (!seen.has(k)) removed.push(k.startsWith('resourcepacks/') ? k : path.basename(k))
     }
 
     return { currentRelease: pointer.release, added, modified, removed }
@@ -121,12 +140,17 @@ async function publishToProd(opts = {}) {
     const serviceConfig = JSON.parse(fs.readFileSync(SERVICE_CONFIG_PATH, 'utf8'))
     const repo = opts.repo || 'snowmanhead/yarposeop-launcher'
     const modsDir = path.resolve(opts.modsDir || serviceConfig.sourcePaths.clientModpackDir)
+    const resourcePacksDir = opts.resourcePacksDir
+        ? path.resolve(opts.resourcePacksDir)
+        : (serviceConfig.sourcePaths.resourcePacksDir
+            ? path.resolve(ROOT, 'release-service', serviceConfig.sourcePaths.resourcePacksDir)
+            : null)
 
     console.log('====================================================')
     console.log('  야르포섭 운영 서버 모드팩 자동 반영 (GitHub)')
     console.log('====================================================')
 
-    const diff = await diffAgainstCurrentProd(modsDir)
+    const diff = await diffAgainstCurrentProd(modsDir, resourcePacksDir)
     const nextRelease = opts.release || bumpPatchVersion(diff.currentRelease)
 
     console.log(`  현재 운영 버전 : v${diff.currentRelease || '없음'}`)
@@ -152,6 +176,7 @@ async function publishToProd(opts = {}) {
         channel: 'stable',
         release: nextRelease,
         modsDir,
+        resourcePacksDir,
         upload: true
     })
 
@@ -171,6 +196,7 @@ if (require.main === module) {
         repo: args.repo,
         release: args.release,
         modsDir: args['mods-dir'],
+        resourcePacksDir: args['resourcepacks-dir'],
         note: args.note,
         force: Boolean(args.force),
         dryRun: Boolean(args['dry-run'])

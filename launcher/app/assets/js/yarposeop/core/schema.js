@@ -5,7 +5,8 @@ const { validateManifestPath, validateArtifactUrl } = require('./path-safety')
 const VALID_CONTENT_CLASSES = new Set([
     'required-mod',
     'managed-config',
-    'optional-client'
+    'optional-client',
+    'resource-pack'
 ])
 
 /**

@@ -22,6 +22,7 @@
   },
   "sourcePaths": {
     "clientModpackDir": "C:\\Users\\chae\\Desktop\\inclusionmodpack",
-    "serverConfigDir": "C:\\Users\\chae\\Desktop\\mincrafttechserver\\config"
+    "serverConfigDir": "C:\\Users\\chae\\Desktop\\mincrafttechserver\\config",
+    "resourcePacksDir": "./resourcepacks"
   }
 }

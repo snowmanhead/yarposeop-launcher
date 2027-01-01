@@ -20,7 +20,7 @@ const { YarConfigManager } = require('./app/assets/js/yarposeop/config')
 const { YarLogger } = require('./app/assets/js/yarposeop/logger')
 const { detectJavaRuntime, ensureJavaRuntime } = require('./app/assets/js/yarposeop/java-manager')
 const { SyncManager } = require('./app/assets/js/yarposeop/sync-manager')
-const { NeoForgeAdapter } = require('./app/assets/js/yarposeop/neoforge-adapter')
+const { NeoForgeAdapter, ensureResourcePacksEnabled } = require('./app/assets/js/yarposeop/neoforge-adapter')
 const { exportDiagnosticBundle } = require('./app/assets/js/yarposeop/diagnostics')
 const { resolveLauncherButtonState } = require('./app/assets/js/yarposeop/state-machine')
 const { exchangeMicrosoftCode, ensureFreshMicrosoftSession } = require('./app/assets/js/yarposeop/ms-auth')
@@ -417,6 +417,19 @@ async function handleLaunchGame() {
         } finally {
             runtimeState.verifying = false
             broadcastState()
+        }
+    }
+
+    // Ensure bundled client resource packs are enabled if options.txt still has an empty resourcePacks list
+    if (runtimeState.remoteManifest && configManager.paths.optionsTxtPath) {
+        const managedPacks = (runtimeState.remoteManifest.files || [])
+            .filter((f) => {
+                const n = String(f.path || '').replace(/\\/g, '/')
+                return n.startsWith('resourcepacks/') && n.toLowerCase().endsWith('.zip') && f.autoEnable !== false
+            })
+            .map((f) => path.basename(f.path))
+        if (managedPacks.length > 0) {
+            ensureResourcePacksEnabled(configManager.paths.optionsTxtPath, managedPacks, { onlyIfEmpty: true })
         }
     }
 

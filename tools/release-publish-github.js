@@ -124,6 +124,11 @@ async function buildAndPublishGitHubRelease(opts = {}) {
     const serverName = channel === 'debug' ? '야르포섭 [디버그]' : (serviceConfig.minecraftServer?.name || '야르포섭')
     const modsSourceDir = path.resolve(opts.modsDir || serviceConfig.sourcePaths.clientModpackDir)
     const configsSourceDir = path.resolve(opts.configsDir || serviceConfig.sourcePaths.serverConfigDir)
+    const resourcePacksSourceDir = opts.resourcePacksDir
+        ? path.resolve(opts.resourcePacksDir)
+        : (serviceConfig.sourcePaths.resourcePacksDir
+            ? path.resolve(ROOT, 'release-service', serviceConfig.sourcePaths.resourcePacksDir)
+            : null)
 
     const rawBaseUrl = `https://raw.githubusercontent.com/${repo}/${branch}/distribution`
     const releaseDownloadBase = `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}`
@@ -222,6 +227,58 @@ async function buildAndPublishGitHubRelease(opts = {}) {
         }
     }
 
+    // 3. Package bundled client resource packs (.zip)
+    //    Small packs (<= 10MB) are stored under distribution/releases/<ver>/files/resourcepacks/
+    //    Larger packs (> 10MB) are uploaded as GitHub Release assets automatically.
+    const MAX_INLINE_PACK_BYTES = 10 * 1024 * 1024
+    let resourcePackCount = 0
+    if (resourcePacksSourceDir && fs.existsSync(resourcePacksSourceDir)) {
+        const rpEntries = fs.readdirSync(resourcePacksSourceDir, { withFileTypes: true })
+            .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.zip'))
+            .sort((a, b) => a.name.localeCompare(b.name))
+
+        for (const entry of rpEntries) {
+            const relPath = `resourcepacks/${entry.name}`
+            validateManifestPath(relPath)
+
+            const src = path.join(resourcePacksSourceDir, entry.name)
+            const stat = fs.statSync(src)
+            let url
+            let sha256
+            let size
+
+            if (stat.size <= MAX_INLINE_PACK_BYTES) {
+                const dst = path.join(releaseDistDir, 'files', 'resourcepacks', entry.name)
+                fs.mkdirSync(path.dirname(dst), { recursive: true })
+                fs.copyFileSync(src, dst)
+                ;({ sha256, size } = await hashFileSha256(dst))
+                url = `${rawBaseUrl}/releases/${encodeURIComponent(releaseId)}/files/${encodeUrlPath(relPath)}`
+            } else {
+                const assetName = toGitHubAssetName(entry.name)
+                const stagedPath = path.join(stagingAssetsDir, assetName)
+                fs.copyFileSync(src, stagedPath)
+                ;({ sha256, size } = await hashFileSha256(stagedPath))
+                assetsToUpload.push(stagedPath)
+                url = `${releaseDownloadBase}/${encodeURIComponent(assetName)}`
+            }
+
+            manifestFiles.push({
+                path: relPath,
+                size,
+                sha256,
+                url,
+                class: 'optional-client',
+                type: 'resourcepack',
+                autoEnable: true,
+                required: true
+            })
+            resourcePackCount++
+        }
+    }
+
+    const managedDirectories = ['mods', 'config']
+    if (resourcePackCount > 0) managedDirectories.push('resourcepacks')
+
     const unsignedManifest = {
         schemaVersion: 1,
         channel,
@@ -235,7 +292,7 @@ async function buildAndPublishGitHubRelease(opts = {}) {
             host: serverHost,
             port: serverPort
         },
-        managedDirectories: ['mods', 'config'],
+        managedDirectories,
         files: manifestFiles
     }
 
@@ -282,8 +339,9 @@ async function buildAndPublishGitHubRelease(opts = {}) {
 
     console.log(`[GitHubPublish] Prepared release '${releaseId}' for https://github.com/${repo}`)
     console.log(`  Release Base URL : ${rawBaseUrl}`)
-    console.log(`  Mod JAR assets   : ${assetsToUpload.length} files (GitHub Release tag: ${tag})`)
-    console.log(`  Config files     : ${manifestFiles.length - assetsToUpload.length} files (GitHub repo distribution/)`)
+    console.log(`  Release assets   : ${assetsToUpload.length} files (GitHub Release tag: ${tag})`)
+    console.log(`  Config files     : ${manifestFiles.filter((f) => f.class === 'managed-config').length} files (GitHub repo distribution/)`)
+    console.log(`  Resource packs   : ${resourcePackCount} files (bundled client resourcepacks/)`)
     console.log(`  Excluded server  : ${skipped.length} files`)
 
     if (upload) {
@@ -337,6 +395,7 @@ if (require.main === module) {
         serverPort: args['server-port'],
         modsDir: args['mods-dir'],
         configsDir: args['configs-dir'],
+        resourcePacksDir: args['resourcepacks-dir'],
         upload: args['no-upload'] ? false : true
     }).catch((err) => {
         console.error('[GitHubPublish] ERROR:', err.message)

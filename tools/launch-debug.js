@@ -18,7 +18,7 @@ const { YarConfigManager } = require('../launcher/app/assets/js/yarposeop/config
 const { resolveRuntimePaths, ensureRuntimeLayout } = require('../launcher/app/assets/js/yarposeop/paths')
 const { YarLogger } = require('../launcher/app/assets/js/yarposeop/logger')
 const { ensureJavaRuntime } = require('../launcher/app/assets/js/yarposeop/java-manager')
-const { NeoForgeAdapter, ensureDefaultOptionsTxt } = require('../launcher/app/assets/js/yarposeop/neoforge-adapter')
+const { NeoForgeAdapter, ensureDefaultOptionsTxt, ensureResourcePacksEnabled } = require('../launcher/app/assets/js/yarposeop/neoforge-adapter')
 const { ensureFreshMicrosoftSession } = require('../launcher/app/assets/js/yarposeop/ms-auth')
 const { DEFAULT_MINECRAFT_VERSION, DEFAULT_NEOFORGE_VERSION, DEFAULT_JAVA_MAJOR } = require('../launcher/app/assets/js/yarposeop/constants')
 
@@ -75,7 +75,7 @@ function copyDirIfMissing(srcDir, dstDir) {
     return copied
 }
 
-async function syncLocalModsToDebug(modsSourceDir, configsSourceDir, debugPaths) {
+async function syncLocalModsToDebug(modsSourceDir, configsSourceDir, debugPaths, resourcePacksSourceDir = null) {
     if (!fs.existsSync(modsSourceDir)) {
         throw new Error(`모드팩 소스 폴더를 찾을 수 없습니다: ${modsSourceDir}`)
     }
@@ -138,7 +138,25 @@ async function syncLocalModsToDebug(modsSourceDir, configsSourceDir, debugPaths)
         }
     }
 
-    return { totalMods: expectedMods.size, updatedMods, unchangedMods, removedMods, copiedConfigs }
+    // Sync bundled client resource packs & auto-enable in debug options.txt
+    const syncedResourcePacks = []
+    if (resourcePacksSourceDir && fs.existsSync(resourcePacksSourceDir)) {
+        fs.mkdirSync(debugPaths.resourcepacksDir, { recursive: true })
+        const rpEntries = fs.readdirSync(resourcePacksSourceDir, { withFileTypes: true })
+            .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.zip'))
+            .sort((a, b) => a.name.localeCompare(b.name))
+        for (const entry of rpEntries) {
+            const src = path.join(resourcePacksSourceDir, entry.name)
+            const dst = path.join(debugPaths.resourcepacksDir, entry.name)
+            fs.copyFileSync(src, dst)
+            syncedResourcePacks.push(entry.name)
+        }
+        if (syncedResourcePacks.length > 0) {
+            ensureResourcePacksEnabled(debugPaths.optionsTxtPath, syncedResourcePacks)
+        }
+    }
+
+    return { totalMods: expectedMods.size, updatedMods, unchangedMods, removedMods, copiedConfigs, syncedResourcePacks }
 }
 
 async function runDebugLauncher(opts = {}) {
@@ -148,6 +166,11 @@ async function runDebugLauncher(opts = {}) {
     const javaMajor = Number(opts.java || serviceConfig.defaults?.java || DEFAULT_JAVA_MAJOR)
     const modsDir = path.resolve(opts.modsDir || serviceConfig.sourcePaths.clientModpackDir)
     const configsDir = opts.configsDir ? path.resolve(opts.configsDir) : path.resolve(serviceConfig.sourcePaths.serverConfigDir)
+    const resourcePacksDir = opts.resourcePacksDir
+        ? path.resolve(opts.resourcePacksDir)
+        : (serviceConfig.sourcePaths.resourcePacksDir
+            ? path.resolve(ROOT, 'release-service', serviceConfig.sourcePaths.resourcePacksDir)
+            : null)
 
     const configManager = new YarConfigManager(opts.dataRoot)
     const prodPaths = resolveRuntimePaths(configManager.paths.root, 'prod')
@@ -198,10 +221,10 @@ async function runDebugLauncher(opts = {}) {
     })
     ensureDefaultOptionsTxt(debugPaths.optionsTxtPath)
 
-    // 4. Sync local mods & configs directly into debug instance
-    console.log('[3/4] 로컬 inclusionmodpack 모드 및 설정 동기화 중...')
-    const syncRes = await syncLocalModsToDebug(modsDir, configsDir, debugPaths)
-    console.log(`      모드 총 ${syncRes.totalMods}개 (갱신 ${syncRes.updatedMods}, 유지 ${syncRes.unchangedMods}, 구버전 삭제 ${syncRes.removedMods}) | 설정 ${syncRes.copiedConfigs}개`)
+    // 4. Sync local mods, configs & bundled resource packs directly into debug instance
+    console.log('[3/4] 로컬 inclusionmodpack 모드·설정·리소스팩 동기화 중...')
+    const syncRes = await syncLocalModsToDebug(modsDir, configsDir, debugPaths, resourcePacksDir)
+    console.log(`      모드 총 ${syncRes.totalMods}개 (갱신 ${syncRes.updatedMods}, 유지 ${syncRes.unchangedMods}, 구버전 삭제 ${syncRes.removedMods}) | 설정 ${syncRes.copiedConfigs}개 | 리소스팩 ${syncRes.syncedResourcePacks.length}개`)
 
     if (opts.prepareOnly) {
         console.log('[Debug] --prepare-only 완료. 게임 실행 없이 종료합니다.')
@@ -254,6 +277,7 @@ if (require.main === module) {
     runDebugLauncher({
         modsDir: args['mods-dir'],
         configsDir: args['configs-dir'],
+        resourcePacksDir: args['resourcepacks-dir'],
         freshWorld: Boolean(args['fresh-world']),
         offline: Boolean(args.offline),
         prepareOnly: Boolean(args['prepare-only']),

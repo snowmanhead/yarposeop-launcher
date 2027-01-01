@@ -158,6 +158,117 @@ function ensureDefaultOptionsTxt(optionsTxtPath) {
 }
 
 /**
+ * Ensure bundled client resource packs (e.g. Fancy-GUI-Overhaul-Dark.zip) are enabled in options.txt
+ * while preserving every other player setting (lang, fov, keybinds, audio, custom resource packs, etc.).
+ *
+ * When `onlyIfEmpty` is true, updates options.txt only if it does not exist yet or currently has an
+ * empty/missing `resourcePacks` list (useful on launch for players upgrading from an older launcher).
+ */
+function ensureResourcePacksEnabled(optionsTxtPath, packFileNames = [], options = {}) {
+    const { onlyIfEmpty = false } = options
+    const packIds = []
+    const seen = new Set()
+    for (const raw of packFileNames || []) {
+        const cleaned = String(raw || '').trim().replace(/^file\//i, '')
+        const base = path.basename(cleaned)
+        if (!base) continue
+        const id = `file/${base}`
+        if (!seen.has(id.toLowerCase())) {
+            seen.add(id.toLowerCase())
+            packIds.push(id)
+        }
+    }
+    if (packIds.length === 0) {
+        return { changed: false, enabled: [] }
+    }
+
+    if (!fs.existsSync(optionsTxtPath)) {
+        fs.mkdirSync(path.dirname(optionsTxtPath), { recursive: true })
+        const list = ['vanilla', 'mod_resources', ...packIds]
+        const content = `lang:ko_kr\nresourcePacks:${JSON.stringify(list)}\n`
+        fs.writeFileSync(optionsTxtPath, content, 'utf8')
+        return { changed: true, enabled: packIds }
+    }
+
+    const rawText = fs.readFileSync(optionsTxtPath, 'utf8')
+    const eol = rawText.includes('\r\n') ? '\r\n' : '\n'
+    const hadTrailingNewline = rawText.endsWith('\n')
+    const lines = rawText.split(/\r?\n/)
+    if (hadTrailingNewline && lines.length > 0 && lines[lines.length - 1] === '') {
+        lines.pop()
+    }
+
+    let rpIdx = -1
+    let currentPacks = []
+    for (let i = 0; i < lines.length; i++) {
+        if (lines[i].startsWith('resourcePacks:')) {
+            rpIdx = i
+            const val = lines[i].slice('resourcePacks:'.length).trim()
+            try {
+                const parsed = JSON.parse(val)
+                if (Array.isArray(parsed)) {
+                    currentPacks = parsed.filter((x) => typeof x === 'string')
+                }
+            } catch {
+                currentPacks = []
+            }
+            break
+        }
+    }
+
+    if (onlyIfEmpty && currentPacks.length > 0) {
+        return { changed: false, enabled: [] }
+    }
+
+    const nextPacks = currentPacks.length > 0 ? [...currentPacks] : ['vanilla', 'mod_resources']
+    const existingLower = new Set(nextPacks.map((p) => p.toLowerCase()))
+    const added = []
+    for (const id of packIds) {
+        if (!existingLower.has(id.toLowerCase())) {
+            nextPacks.push(id)
+            existingLower.add(id.toLowerCase())
+            added.push(id)
+        }
+    }
+
+    // Also remove managed packs from incompatibleResourcePacks if previously marked incompatible
+    let incompChanged = false
+    for (let i = 0; i < lines.length; i++) {
+        if (lines[i].startsWith('incompatibleResourcePacks:')) {
+            const val = lines[i].slice('incompatibleResourcePacks:'.length).trim()
+            try {
+                const parsed = JSON.parse(val)
+                if (Array.isArray(parsed)) {
+                    const filtered = parsed.filter((x) => typeof x === 'string' && !seen.has(x.toLowerCase()))
+                    if (filtered.length !== parsed.length) {
+                        lines[i] = `incompatibleResourcePacks:${JSON.stringify(filtered)}`
+                        incompChanged = true
+                    }
+                }
+            } catch {}
+            break
+        }
+    }
+
+    if (added.length === 0 && !incompChanged) {
+        return { changed: false, enabled: [] }
+    }
+
+    const nextLine = `resourcePacks:${JSON.stringify(nextPacks)}`
+    if (rpIdx >= 0) {
+        lines[rpIdx] = nextLine
+    } else {
+        lines.push(nextLine)
+    }
+
+    const outText = lines.join(eol) + eol
+    const tmpPath = `${optionsTxtPath}.tmp.${Date.now()}`
+    fs.writeFileSync(tmpPath, outText, 'utf8')
+    fs.renameSync(tmpPath, optionsTxtPath)
+    return { changed: true, enabled: added }
+}
+
+/**
  * Write a minimal valid uncompressed Minecraft NBT servers.dat with the configured 야르포섭 entry
  * so the player sees the server immediately on first launch (PDF p.3 Normal Launch step 05).
  */
@@ -667,6 +778,7 @@ class NeoForgeAdapter {
 module.exports = {
     NeoForgeAdapter,
     ensureDefaultOptionsTxt,
+    ensureResourcePacksEnabled,
     ensureServersDat,
     evaluateRules,
     mavenCoordinateToRelPath

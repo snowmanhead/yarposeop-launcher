@@ -102,6 +102,11 @@ async function buildRelease(opts = {}) {
     const configsSourceDir = opts.configsDir
         ? path.resolve(opts.configsDir)
         : (serviceConfig.sourcePaths.serverConfigDir ? path.resolve(serviceConfig.sourcePaths.serverConfigDir) : null)
+    const resourcePacksSourceDir = opts.resourcePacksDir
+        ? path.resolve(opts.resourcePacksDir)
+        : (serviceConfig.sourcePaths.resourcePacksDir
+            ? path.resolve(ROOT, 'release-service', serviceConfig.sourcePaths.resourcePacksDir)
+            : null)
     const includeConfigs = opts.includeConfigs !== false
     const force = Boolean(opts.force)
 
@@ -193,6 +198,40 @@ async function buildRelease(opts = {}) {
         }
     }
 
+    // 3. Package bundled client resource packs (.zip) into resourcepacks/
+    let resourcePackCount = 0
+    if (resourcePacksSourceDir && fs.existsSync(resourcePacksSourceDir)) {
+        const rpEntries = fs.readdirSync(resourcePacksSourceDir, { withFileTypes: true })
+            .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.zip'))
+            .sort((a, b) => a.name.localeCompare(b.name))
+
+        for (const entry of rpEntries) {
+            const relPath = `resourcepacks/${entry.name}`
+            validateManifestPath(relPath)
+
+            const src = path.join(resourcePacksSourceDir, entry.name)
+            const dst = path.join(filesOutDir, 'resourcepacks', entry.name)
+            fs.mkdirSync(path.dirname(dst), { recursive: true })
+            fs.copyFileSync(src, dst)
+
+            const { sha256, size } = await hashFileSha256(dst)
+            manifestFiles.push({
+                path: relPath,
+                size,
+                sha256,
+                url: `${baseUrl}/files/${encodeURIComponent(releaseId)}/${encodeUrlPath(relPath)}`,
+                class: 'optional-client',
+                type: 'resourcepack',
+                autoEnable: true,
+                required: true
+            })
+            resourcePackCount++
+        }
+    }
+
+    const managedDirectories = ['mods', 'config']
+    if (resourcePackCount > 0) managedDirectories.push('resourcepacks')
+
     const unsignedManifest = {
         schemaVersion: 1,
         channel,
@@ -206,7 +245,7 @@ async function buildRelease(opts = {}) {
             host: serviceConfig.minecraftServer?.host || 'yar.mcv.kr',
             port: serviceConfig.minecraftServer?.port || 25565
         },
-        managedDirectories: ['mods', 'config'],
+        managedDirectories,
         files: manifestFiles
     }
 
@@ -222,7 +261,7 @@ async function buildRelease(opts = {}) {
     console.log(`  Minecraft : ${minecraft}`)
     console.log(`  NeoForge  : ${neoforge}`)
     console.log(`  Java      : ${javaMajor}`)
-    console.log(`  Files     : ${manifestFiles.length} artifacts (${manifestFiles.filter((f) => f.class === 'required-mod').length} mods, ${manifestFiles.filter((f) => f.class === 'managed-config').length} configs)`)
+    console.log(`  Files     : ${manifestFiles.length} artifacts (${manifestFiles.filter((f) => f.class === 'required-mod').length} mods, ${manifestFiles.filter((f) => f.class === 'managed-config').length} configs, ${resourcePackCount} resource packs)`)
     if (skippedServerOnly.length > 0) {
         console.log(`  Excluded  : ${skippedServerOnly.length} server-only files (${skippedServerOnly.join(', ')})`)
     }
@@ -243,6 +282,7 @@ if (require.main === module) {
         baseUrl: args['base-url'],
         modsDir: args['mods-dir'],
         configsDir: args['configs-dir'],
+        resourcePacksDir: args['resourcepacks-dir'],
         includeConfigs: args['no-configs'] ? false : true,
         force: Boolean(args.force)
     }).catch((err) => {

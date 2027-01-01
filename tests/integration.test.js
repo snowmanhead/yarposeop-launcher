@@ -17,7 +17,7 @@ const { resolveRuntimePaths, ensureRuntimeLayout, assertNotStandardMinecraftDir 
 const { YarLogger } = require('../launcher/app/assets/js/yarposeop/logger')
 const { SyncManager } = require('../launcher/app/assets/js/yarposeop/sync-manager')
 const { detectJavaRuntime } = require('../launcher/app/assets/js/yarposeop/java-manager')
-const { NeoForgeAdapter } = require('../launcher/app/assets/js/yarposeop/neoforge-adapter')
+const { NeoForgeAdapter, ensureResourcePacksEnabled } = require('../launcher/app/assets/js/yarposeop/neoforge-adapter')
 const { exportDiagnosticBundle } = require('../launcher/app/assets/js/yarposeop/diagnostics')
 const { resolveLauncherButtonState } = require('../launcher/app/assets/js/yarposeop/state-machine')
 
@@ -379,6 +379,134 @@ async function main() {
             assert.strictEqual(fs.readFileSync(path.join(prodPaths.savesDir, 'ProdWorld', 'level.dat'), 'utf8'), 'PROD-SAVE')
         } finally {
             fs.rmSync(tmp, { recursive: true, force: true })
+        }
+    })
+
+    // 10. Bundled client resource pack integrity, SyncManager download, and options.txt auto-enable
+    await runTest('10. Bundled resource pack sync & options.txt auto-enable (preserving player settings)', async () => {
+        const bundledPackPath = path.join(ROOT, 'release-service', 'resourcepacks', 'Fancy-GUI-Overhaul-Dark.zip')
+        assert.strictEqual(fs.existsSync(bundledPackPath), true, 'Fancy-GUI-Overhaul-Dark.zip must be bundled in release-service/resourcepacks/')
+
+        const packZip = new AdmZip(bundledPackPath)
+        const mcmeta = JSON.parse(packZip.readAsText('pack.mcmeta'))
+        assert.ok(mcmeta.pack && mcmeta.pack.min_format >= 65 && mcmeta.pack.max_format >= 75, 'pack.mcmeta must be natively compatible with MC 1.21.11 (resource format 75)')
+
+        const testStorageDir = makeTempDir('yar-rp-storage-')
+        const clientRoot = makeTempDir('yar-rp-client-')
+        try {
+            const rFiles = path.join(testStorageDir, 'releases', '1.0.2', 'files')
+            fs.mkdirSync(path.join(rFiles, 'resourcepacks'), { recursive: true })
+            fs.mkdirSync(path.join(testStorageDir, 'channels'), { recursive: true })
+            const rpDest = path.join(rFiles, 'resourcepacks', 'Fancy-GUI-Overhaul-Dark.zip')
+            fs.copyFileSync(bundledPackPath, rpDest)
+
+            const { server } = createReleaseServer({
+                config: {
+                    host: '127.0.0.1',
+                    port: 0,
+                    storageDir: testStorageDir,
+                    minecraftServer: { name: '야르포섭', host: 'yar.mcv.kr', port: 25565, pingCacheMs: 15000, pingTimeoutMs: 2500 },
+                    defaults: { minecraft: '1.21.11', neoforge: '21.11.48', java: 21 }
+                }
+            })
+            await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+            const baseUrl = `http://127.0.0.1:${server.address().port}`
+
+            const h = await hashFileSha256(rpDest)
+            const manifest = signDocument({
+                schemaVersion: 1,
+                channel: 'stable',
+                release: '1.0.2',
+                minecraft: '1.21.11',
+                neoforge: '21.11.48',
+                java: 21,
+                managedDirectories: ['mods', 'config', 'resourcepacks'],
+                files: [
+                    {
+                        path: 'resourcepacks/Fancy-GUI-Overhaul-Dark.zip',
+                        size: h.size,
+                        sha256: h.sha256,
+                        url: `${baseUrl}/files/1.0.2/resourcepacks/Fancy-GUI-Overhaul-Dark.zip`,
+                        class: 'optional-client',
+                        type: 'resourcepack',
+                        autoEnable: true,
+                        required: true
+                    }
+                ]
+            }, privateKey)
+            const mPath = path.join(testStorageDir, 'releases', '1.0.2', 'manifest.json')
+            fs.writeFileSync(mPath, JSON.stringify(manifest, null, 2), 'utf8')
+            const mh = await hashFileSha256(mPath)
+            const ptr = signDocument({
+                schemaVersion: 1,
+                channel: 'stable',
+                release: '1.0.2',
+                previousRelease: '1.0.1',
+                manifestUrl: `${baseUrl}/releases/1.0.2/manifest.json`,
+                manifestSha256: mh.sha256,
+                minecraft: '1.21.11',
+                neoforge: '21.11.48',
+                java: 21
+            }, privateKey)
+            fs.writeFileSync(path.join(testStorageDir, 'channels', 'stable.json'), JSON.stringify(ptr, null, 2), 'utf8')
+
+            const paths = ensureRuntimeLayout(resolveRuntimePaths(clientRoot))
+            // Seed an existing options.txt with player settings, empty resourcePacks, and an incompatible entry
+            fs.writeFileSync(
+                paths.optionsTxtPath,
+                'lang:ko_kr\nfov:0.75\nresourcePacks:[]\nincompatibleResourcePacks:["file/Fancy-GUI-Overhaul-Dark.zip"]\n',
+                'utf8'
+            )
+
+            const logger = new YarLogger(paths.launcherLogsDir)
+            const sync = new SyncManager({ paths, logger, publicKeyPem: publicKey })
+            const fetched = await sync.fetchVerifiedRelease(baseUrl)
+            const res = await sync.syncWithManifest(fetched.manifest)
+
+            assert.strictEqual(res.downloadedCount, 1)
+            assert.deepStrictEqual(res.enabledResourcePacks, ['Fancy-GUI-Overhaul-Dark.zip'])
+            assert.strictEqual(fs.existsSync(path.join(paths.resourcepacksDir, 'Fancy-GUI-Overhaul-Dark.zip')), true)
+
+            const updatedOpts = fs.readFileSync(paths.optionsTxtPath, 'utf8')
+            assert.ok(updatedOpts.includes('fov:0.75'), 'Existing player options must be preserved')
+            assert.ok(
+                updatedOpts.includes('resourcePacks:["vanilla","mod_resources","file/Fancy-GUI-Overhaul-Dark.zip"]'),
+                `Expected bundled resource pack enabled in options.txt, got:\n${updatedOpts}`
+            )
+            assert.ok(
+                updatedOpts.includes('incompatibleResourcePacks:[]'),
+                'Managed resource pack must be cleared from incompatibleResourcePacks'
+            )
+
+            // Verify idempotency & preserving a player's custom extra resource pack
+            fs.writeFileSync(
+                paths.optionsTxtPath,
+                'lang:ko_kr\nresourcePacks:["vanilla","mod_resources","file/CustomPack.zip"]\n',
+                'utf8'
+            )
+            const r2 = ensureResourcePacksEnabled(paths.optionsTxtPath, ['Fancy-GUI-Overhaul-Dark.zip'])
+            assert.strictEqual(r2.changed, true)
+            assert.ok(
+                fs.readFileSync(paths.optionsTxtPath, 'utf8').includes(
+                    'resourcePacks:["vanilla","mod_resources","file/CustomPack.zip","file/Fancy-GUI-Overhaul-Dark.zip"]'
+                )
+            )
+            const r3 = ensureResourcePacksEnabled(paths.optionsTxtPath, ['Fancy-GUI-Overhaul-Dark.zip'])
+            assert.strictEqual(r3.changed, false, 'Re-enabling an already-enabled pack must be a no-op')
+
+            // Verify onlyIfEmpty respects an existing non-empty list
+            fs.writeFileSync(
+                paths.optionsTxtPath,
+                'lang:ko_kr\nresourcePacks:["vanilla","mod_resources"]\n',
+                'utf8'
+            )
+            const r4 = ensureResourcePacksEnabled(paths.optionsTxtPath, ['Fancy-GUI-Overhaul-Dark.zip'], { onlyIfEmpty: true })
+            assert.strictEqual(r4.changed, false, 'onlyIfEmpty must not override explicit non-empty resourcePacks')
+
+            await new Promise((r) => server.close(r))
+        } finally {
+            fs.rmSync(testStorageDir, { recursive: true, force: true })
+            fs.rmSync(clientRoot, { recursive: true, force: true })
         }
     })
 

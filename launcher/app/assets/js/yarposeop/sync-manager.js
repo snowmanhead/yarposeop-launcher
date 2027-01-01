@@ -9,6 +9,7 @@ const { verifyDocument, hashFileSha256 } = require('./core/crypto')
 const { validateManifestPath, validateArtifactUrl } = require('./core/path-safety')
 const { validateChannelPointer, validateManifestSchema } = require('./core/schema')
 const { PUBLIC_KEY_PEM, DEFAULT_CHANNEL } = require('./constants')
+const { ensureResourcePacksEnabled } = require('./neoforge-adapter')
 
 function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms))
@@ -373,6 +374,24 @@ class SyncManager {
             throw new Error(`동기화 후 검증 실패: ${finalCheck.toDownload.length}개 파일 불일치`)
         }
 
+        // Auto-enable bundled client resource packs in options.txt so they load at game startup
+        // instead of downloading/reloading on every server join.
+        const managedResourcePacks = (manifest.files || [])
+            .filter((f) => {
+                const normalized = String(f.path || '').replace(/\\/g, '/')
+                return normalized.startsWith('resourcepacks/')
+                    && normalized.toLowerCase().endsWith('.zip')
+                    && f.autoEnable !== false
+            })
+            .map((f) => path.basename(f.path))
+
+        if (managedResourcePacks.length > 0 && this.paths.optionsTxtPath) {
+            const rpRes = ensureResourcePacksEnabled(this.paths.optionsTxtPath, managedResourcePacks)
+            if (rpRes.changed && this.logger) {
+                this.logger.info('SyncManager', `Enabled bundled resource packs in options.txt: ${rpRes.enabled.join(', ')}`)
+            }
+        }
+
         if (onProgress) {
             onProgress({ stage: 'done', message: '모드팩 동기화 및 검증 완료', percent: 100 })
         }
@@ -382,6 +401,7 @@ class SyncManager {
             downloadedCount: downloadedFiles.length,
             downloadedFiles,
             removedObsoleteCount: plan.obsoleteMods.length,
+            enabledResourcePacks: managedResourcePacks,
             totalFiles: manifest.files.length
         }
     }

@@ -1,2 +1,4 @@
-# Preserve exact byte sequences for signed manifests, channel pointers, and SHA-256 verified config files
+# Preserve exact byte sequences for signed manifests, channel pointers, and SHA-256 verified config/resourcepack files
 distribution/** -text
+release-service/resourcepacks/** -text
+*.zip binary
