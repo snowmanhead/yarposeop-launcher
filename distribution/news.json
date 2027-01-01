@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T05:55:13.570Z",
+  "updatedAt": "2027-01-01T06:02:38.971Z",
   "links": [
     {
       "id": "discord",
@@ -9,9 +9,18 @@
   ],
   "items": [
     {
-      "id": "update-1.0.4",
+      "id": "update-1.0.5",
       "category": "patch",
       "pinned": true,
+      "title": "모드팩 v1.0.5 업데이트 안내",
+      "date": "2027-01-01",
+      "summary": "내구도 HUD 모드 추가: Clean Armor HUD (cleanhud-neoforge-2.6.7-mc1.21.11.jar — 갑옷·양손 도구/무기 실시간 내구도 표시)",
+      "body": "모드팩 v1.0.5 업데이트가 배포되었습니다. 야르런처에서 '업데이트' 버튼을 누르면 변경된 모드만 자동으로 동기화됩니다. (내구도 HUD 모드 추가: Clean Armor HUD (cleanhud-neoforge-2.6.7-mc1.21.11.jar — 갑옷·양손 도구/무기 실시간 내구도 표시))"
+    },
+    {
+      "id": "update-1.0.4",
+      "category": "patch",
+      "pinned": false,
       "title": "모드팩 v1.0.4 업데이트 안내",
       "date": "2027-01-01",
       "summary": "클라이언트 편의성 모드 추가: JourneyMap, Caramel Chat, Mouse Tweaks, AppleSkin, Just Zoom (+필수 라이브러리 Konkrete)",

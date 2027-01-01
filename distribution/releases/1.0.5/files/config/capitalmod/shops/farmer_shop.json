@@ -1,0 +1,194 @@
+{
+    "shop_id":  "farmer_shop",
+    "title":  "농부 상점",
+    "categories":  [
+                       {
+                           "id":  "seeds",
+                           "name":  "씨앗",
+                           "icon":  "minecraft:wheat_seeds",
+                           "sort_order":  1
+                       },
+                       {
+                           "id":  "crops",
+                           "name":  "농작물",
+                           "icon":  "minecraft:carrot",
+                           "sort_order":  2
+                       },
+                       {
+                           "id":  "soil",
+                           "name":  "농지 및 비료",
+                           "icon":  "minecraft:bone_meal",
+                           "sort_order":  3
+                       },
+                       {
+                           "id":  "tools",
+                           "name":  "농사 도구",
+                           "icon":  "minecraft:iron_hoe",
+                           "sort_order":  4
+                       },
+                       {
+                           "id":  "food",
+                           "name":  "완제품 식량",
+                           "icon":  "minecraft:bread",
+                           "sort_order":  5
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "wheat_seed",
+                         "category":  "seeds",
+                         "item":  "minecraft:wheat_seeds",
+                         "display_name":  "밀 씨앗",
+                         "price":  30,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "밀을 재배하는 데 사용하는 씨앗",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "beetroot_seed",
+                         "category":  "seeds",
+                         "item":  "minecraft:beetroot_seeds",
+                         "display_name":  "비트 씨앗",
+                         "price":  35,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "비트를 재배하는 씨앗",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "melon_seed",
+                         "category":  "seeds",
+                         "item":  "minecraft:melon_seeds",
+                         "display_name":  "수박 씨앗",
+                         "price":  45,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "수박을 재배하는 씨앗",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "pumpkin_seed",
+                         "category":  "seeds",
+                         "item":  "minecraft:pumpkin_seeds",
+                         "display_name":  "호박 씨앗",
+                         "price":  45,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "호박을 재배하는 씨앗",
+                         "sort_order":  4,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "carrot",
+                         "category":  "crops",
+                         "item":  "minecraft:carrot",
+                         "display_name":  "당근",
+                         "price":  50,
+                         "stock":  500,
+                         "max_per_purchase":  -1,
+                         "description":  "다양한 요리에 사용할 수 있는 농작물",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "potato",
+                         "category":  "crops",
+                         "item":  "minecraft:potato",
+                         "display_name":  "감자",
+                         "price":  45,
+                         "stock":  500,
+                         "max_per_purchase":  -1,
+                         "description":  "구워 먹으면 든든한 감자",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "wheat",
+                         "category":  "crops",
+                         "item":  "minecraft:wheat",
+                         "display_name":  "밀",
+                         "price":  40,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "빵 제작과 가축 먹이로 사용",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "bone_meal",
+                         "category":  "soil",
+                         "item":  "minecraft:bone_meal",
+                         "display_name":  "뼛가루",
+                         "price":  15,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "작물을 빠르게 성장시키는 비료",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "dirt",
+                         "category":  "soil",
+                         "item":  "minecraft:dirt",
+                         "display_name":  "흙",
+                         "price":  5,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "농지 개간용 기본 흙 블록",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "iron_hoe",
+                         "category":  "tools",
+                         "item":  "minecraft:iron_hoe",
+                         "display_name":  "철 괭이",
+                         "price":  90,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "내구도가 준수한 농사용 괭이",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "water_bucket",
+                         "category":  "tools",
+                         "item":  "minecraft:water_bucket",
+                         "display_name":  "물 양동이",
+                         "price":  110,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "농지에 수분을 공급하는 물 양동이",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "bread",
+                         "category":  "food",
+                         "item":  "minecraft:bread",
+                         "display_name":  "빵",
+                         "price":  35,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "갓 구운 따뜻한 빵",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "golden_carrot",
+                         "category":  "food",
+                         "item":  "minecraft:golden_carrot",
+                         "display_name":  "황금 당근",
+                         "price":  180,
+                         "stock":  64,
+                         "max_per_purchase":  -1,
+                         "description":  "포만감이 뛰어난 최고급 식량",
+                         "sort_order":  2,
+                         "enabled":  true
+                     }
+                 ]
+}

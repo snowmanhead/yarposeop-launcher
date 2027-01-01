@@ -1,0 +1,213 @@
+{
+    "shop_id":  "fossil_exchange_shop",
+    "title":  "화석 연구·교환소",
+    "categories":  [
+                       {
+                           "id":  "classic_fossils",
+                           "name":  "관동·호연 화석",
+                           "icon":  "cobblemon:helix_fossil",
+                           "sort_order":  1
+                       },
+                       {
+                           "id":  "modern_fossils",
+                           "name":  "신오·하나·칼로스 화석",
+                           "icon":  "cobblemon:jaw_fossil",
+                           "sort_order":  2
+                       },
+                       {
+                           "id":  "galar_fossils",
+                           "name":  "가라르 화석 조각",
+                           "icon":  "cobblemon:fossilized_drake",
+                           "sort_order":  3
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "helix_fossil",
+                         "category":  "classic_fossils",
+                         "item":  "cobblemon:helix_fossil",
+                         "display_name":  "조개화석 (암나이트)",
+                         "price":  6000,
+                         "sell_price":  3000,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 암나이트로 복원",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "dome_fossil",
+                         "category":  "classic_fossils",
+                         "item":  "cobblemon:dome_fossil",
+                         "display_name":  "껍질화석 (투구)",
+                         "price":  6000,
+                         "sell_price":  3000,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 투구로 복원",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "old_amber_fossil",
+                         "category":  "classic_fossils",
+                         "item":  "cobblemon:old_amber_fossil",
+                         "display_name":  "비밀의호박 (프테라)",
+                         "price":  8000,
+                         "sell_price":  4000,
+                         "stock":  6,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 프테라로 복원",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "root_fossil",
+                         "category":  "classic_fossils",
+                         "item":  "cobblemon:root_fossil",
+                         "display_name":  "뿌리화석 (릴링)",
+                         "price":  6000,
+                         "sell_price":  3000,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 릴링으로 복원",
+                         "sort_order":  4,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "claw_fossil",
+                         "category":  "classic_fossils",
+                         "item":  "cobblemon:claw_fossil",
+                         "display_name":  "발톱화석 (아노딥스)",
+                         "price":  6000,
+                         "sell_price":  3000,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 아노딥스로 복원",
+                         "sort_order":  5,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "skull_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:skull_fossil",
+                         "display_name":  "두개화석 (두개도스)",
+                         "price":  6500,
+                         "sell_price":  3250,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 두개도스로 복원",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "armor_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:armor_fossil",
+                         "display_name":  "방패화석 (방패톱스)",
+                         "price":  6500,
+                         "sell_price":  3250,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 방패톱스로 복원",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "cover_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:cover_fossil",
+                         "display_name":  "덮개화석 (프로토가)",
+                         "price":  6500,
+                         "sell_price":  3250,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 프로토가로 복원",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "plume_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:plume_fossil",
+                         "display_name":  "날개화석 (아켄)",
+                         "price":  6500,
+                         "sell_price":  3250,
+                         "stock":  8,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 아켄으로 복원",
+                         "sort_order":  4,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "jaw_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:jaw_fossil",
+                         "display_name":  "턱화석 (티고라스)",
+                         "price":  7500,
+                         "sell_price":  3750,
+                         "stock":  6,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 티고라스로 복원",
+                         "sort_order":  5,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "sail_fossil",
+                         "category":  "modern_fossils",
+                         "item":  "cobblemon:sail_fossil",
+                         "display_name":  "지느러미화석 (아마루스)",
+                         "price":  7500,
+                         "sell_price":  3750,
+                         "stock":  6,
+                         "max_per_purchase":  -1,
+                         "description":  "복원실에서 아마루스로 복원",
+                         "sort_order":  6,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "fossilized_bird",
+                         "category":  "galar_fossils",
+                         "item":  "cobblemon:fossilized_bird",
+                         "display_name":  "화석새",
+                         "price":  150000,
+                         "sell_price":  0,
+                         "description":  "가라르 화석 조합 재료 (상체)",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "fossilized_fish",
+                         "category":  "galar_fossils",
+                         "item":  "cobblemon:fossilized_fish",
+                         "display_name":  "화석물고기",
+                         "price":  150000,
+                         "sell_price":  0,
+                         "description":  "가라르 화석 조합 재료 (상체)",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "fossilized_drake",
+                         "category":  "galar_fossils",
+                         "item":  "cobblemon:fossilized_drake",
+                         "display_name":  "화석용",
+                         "price":  150000,
+                         "sell_price":  0,
+                         "description":  "가라르 화석 조합 재료 (하체)",
+                         "sort_order":  3,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "fossilized_dino",
+                         "category":  "galar_fossils",
+                         "item":  "cobblemon:fossilized_dino",
+                         "display_name":  "화석해룡",
+                         "price":  150000,
+                         "sell_price":  0,
+                         "description":  "가라르 화석 조합 재료 (하체)",
+                         "sort_order":  4,
+                         "enabled":  true
+                     }
+                 ]
+}
