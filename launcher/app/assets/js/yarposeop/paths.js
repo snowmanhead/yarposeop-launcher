@@ -3,7 +3,7 @@
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
-const { INSTANCE_ID } = require('./constants')
+const { INSTANCE_ID, getProfileMeta } = require('./constants')
 
 /**
  * Default isolated root outside the user's standard %APPDATA%\.minecraft directory (PDF p.5).
@@ -44,34 +44,33 @@ function assertNotStandardMinecraftDir(targetPath) {
 }
 
 /**
- * Resolve the exact PDF p.5 runtime layout:
+ * Resolve the isolated runtime layout for a given profile ('prod' -> instances/yarposeop, 'debug' -> instances/yarposeop-debug).
+ *
  * YarposeopLauncher/
- * ├─ launcher/
+ * ├─ launcher/               # shared settings, logs, managed Java 21 runtime
  * ├─ instances/
- * │  └─ yarposeop/
- * │     ├─ versions/
- * │     ├─ libraries/
- * │     ├─ assets/
- * │     ├─ mods/
- * │     ├─ config/
- * │     ├─ resourcepacks/
- * │     ├─ shaderpacks/
- * │     ├─ saves/
- * │     ├─ logs/
- * │     └─ options.txt
- * └─ cache/
+ * │  ├─ yarposeop/           # Production isolated instance (stable channel)
+ * │  └─ yarposeop-debug/     # Debug isolated instance (debug channel)
+ * └─ cache/                  # shared downloads, installers, per-channel metadata cache
  */
-function resolveRuntimePaths(customRoot) {
+function resolveRuntimePaths(customRoot, profileId = 'prod') {
     const root = path.resolve(customRoot || getDefaultDataRoot())
     assertNotStandardMinecraftDir(root)
 
+    const profile = getProfileMeta(profileId)
+    const instanceId = profile?.instanceId || INSTANCE_ID
+    const channel = profile?.channel || 'stable'
+
     const launcherDir = path.join(root, 'launcher')
     const instancesDir = path.join(root, 'instances')
-    const instanceDir = path.join(instancesDir, INSTANCE_ID)
+    const instanceDir = path.join(instancesDir, instanceId)
     const cacheDir = path.join(root, 'cache')
 
     return {
         root,
+        profileId: profile.id,
+        channel,
+        instanceId,
         launcherDir,
         settingsPath: path.join(launcherDir, 'settings.json'),
         launcherLogsDir: path.join(launcherDir, 'logs'),
@@ -93,8 +92,8 @@ function resolveRuntimePaths(customRoot) {
         cacheDir,
         cacheTmpDir: path.join(cacheDir, 'tmp'),
         cacheInstallersDir: path.join(cacheDir, 'installers'),
-        cacheManifestPath: path.join(cacheDir, 'last-manifest.json'),
-        cachePointerPath: path.join(cacheDir, 'last-pointer.json')
+        cacheManifestPath: path.join(cacheDir, `last-manifest-${channel}.json`),
+        cachePointerPath: path.join(cacheDir, `last-pointer-${channel}.json`)
     }
 }
 

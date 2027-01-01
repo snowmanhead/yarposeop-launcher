@@ -342,6 +342,46 @@ async function main() {
         console.log(`     -> yar.mcv.kr:25565 online=${res.online}${res.online ? ` (${res.playersOnline}/${res.playersMax}, ${res.latencyMs}ms)` : ` (${res.error || 'offline'})`}`)
     })
 
+    // 9. Production vs Debug instance & channel isolation
+    await runTest('9. Production (yarposeop/stable) vs Debug (yarposeop-debug/debug) strict isolation', async () => {
+        const { YarConfigManager } = require('../launcher/app/assets/js/yarposeop/config')
+        const tmp = makeTempDir('yar-profiles-')
+        try {
+            const cfg = new YarConfigManager(tmp)
+            assert.strictEqual(cfg.getActiveProfile().id, 'prod')
+            assert.strictEqual(cfg.paths.instanceId, 'yarposeop')
+            assert.strictEqual(cfg.paths.channel, 'stable')
+            assert.strictEqual(cfg.getProfileServer('prod').host, 'yar.mcv.kr')
+
+            // Seed a prod mod & save
+            fs.writeFileSync(path.join(cfg.paths.modsDir, 'prod-mod.jar'), 'PROD-MOD')
+            fs.mkdirSync(path.join(cfg.paths.savesDir, 'ProdWorld'), { recursive: true })
+            fs.writeFileSync(path.join(cfg.paths.savesDir, 'ProdWorld', 'level.dat'), 'PROD-SAVE')
+            cfg.setInstalledState({ release: '1.0.1', minecraft: '1.21.11', neoforge: '21.11.48', java: 21 }, 'prod')
+
+            // Switch to debug instance
+            const switched = cfg.setSelectedProfile('debug')
+            assert.strictEqual(switched.profile.id, 'debug')
+            assert.strictEqual(switched.paths.instanceId, 'yarposeop-debug')
+            assert.strictEqual(switched.paths.channel, 'debug')
+            assert.strictEqual(cfg.getProfileServer('debug').host, 'localhost')
+            assert.strictEqual(cfg.getInstalledState('debug'), null)
+            assert.strictEqual(cfg.getInstalledState('prod').release, '1.0.1')
+
+            // Put debug mod & reset debug instance -> MUST NOT affect prod mod or prod save!
+            fs.writeFileSync(path.join(switched.paths.modsDir, 'debug-only.jar'), 'DEBUG-MOD')
+            const dbgSync = new SyncManager({ paths: switched.paths })
+            dbgSync.resetInstance({ preserveSaves: true })
+            assert.strictEqual(fs.existsSync(path.join(switched.paths.modsDir, 'debug-only.jar')), false)
+
+            const prodPaths = resolveRuntimePaths(tmp, 'prod')
+            assert.strictEqual(fs.readFileSync(path.join(prodPaths.modsDir, 'prod-mod.jar'), 'utf8'), 'PROD-MOD')
+            assert.strictEqual(fs.readFileSync(path.join(prodPaths.savesDir, 'ProdWorld', 'level.dat'), 'utf8'), 'PROD-SAVE')
+        } finally {
+            fs.rmSync(tmp, { recursive: true, force: true })
+        }
+    })
+
     console.log('\n=== ALL INTEGRATION TESTS PASSED ===')
 }
 

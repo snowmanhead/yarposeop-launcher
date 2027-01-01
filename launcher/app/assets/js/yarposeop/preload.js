@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('yarposeop', {
     // Core state & metadata
     getBootstrapState: () => ipcRenderer.invoke('app:bootstrap'),
     refreshAll: () => ipcRenderer.invoke('app:refresh'),
+    selectProfile: (profileId) => ipcRenderer.invoke('profile:select', profileId),
 
     // Primary lifecycle actions
     installOrUpdate: () => ipcRenderer.invoke('client:install-or-update'),

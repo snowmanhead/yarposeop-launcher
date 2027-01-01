@@ -20,24 +20,35 @@
 - Java Runtime: `Java 21 (64-bit)` (자동 감지 + 미설치 시 Adoptium Temurin 21 JRE 자동 설치)
 - 격리 설치 경로: `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop` (표준 `.minecraft` 미사용)
 
-## 운영자 모드팩 업데이트 / 롤백 방법 (GitHub)
+## 격리 인스턴스 분리 (운영 / 디버그)
 
-모드 패치 후 `C:\Users\chae\Desktop\inclusionmodpack`가 갱신되면 아래 3줄로 전 플레이어에게 자동 배포됩니다.
+런처 홈 우측 상단의 **`운영` / `디버그`** 탭으로 두 독립 인스턴스를 전환할 수 있습니다. 모드·설정·세이브·로그가 완전히 분리됩니다.
+
+| 프로필 | 채널 포인터 | 기본 접속 서버 | 로컬 인스턴스 경로 |
+|---|---|---|---|
+| **운영 (`prod`)** | `distribution/channels/stable.json` | `yar.mcv.kr:25565` | `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop` |
+| **디버그 (`debug`)** | `distribution/channels/debug.json` | `localhost:25565` (설정에서 변경 가능) | `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop-debug` |
+
+## 운영자 모드팩 업데이트 / 디버그 검증 / 승격 / 롤백 (GitHub)
 
 ```powershell
-# 1) 새 버전 모드팩 빌드 + 서명 + GitHub Release 업로드
-node tools/release-publish-github.js --repo snowmanhead/yarposeop-launcher --release 1.0.1
-
-# 2) 갱신된 서명 메타데이터(distribution/)를 GitHub main 브랜치에 푸시
+# 1) 먼저 디버그 채널에만 테스트 빌드 배포 (운영 플레이어 영향 없음)
+node tools/release-publish-github.js --repo snowmanhead/yarposeop-launcher --channel debug --release 1.0.2
 git add distribution
-git commit -m "Release modpack v1.0.1"
+git commit -m "Publish debug modpack v1.0.2"
 git push origin main
-```
 
-### 긴급 롤백 (이전 정상 버전으로 즉시 복원)
+# 2) 야르런처에서 '디버그' 인스턴스로 테스트 완료 후 운영(stable) 채널로 승격
+node tools/release-promote-github.js --channel stable --release 1.0.2 --push
 
-```powershell
-node tools/release-rollback-github.js --push --reason "모드 호환성 문제로 이전 안정 빌드로 복원합니다."
+# (또는 운영 채널에 바로 배포)
+node tools/release-publish-github.js --repo snowmanhead/yarposeop-launcher --channel stable --release 1.0.2
+git add distribution
+git commit -m "Release modpack v1.0.2"
+git push origin main
+
+# 3) 채널별 긴급 롤백 (stable 또는 debug)
+node tools/release-rollback-github.js --channel stable --push --reason "이전 안정 빌드로 복원합니다."
 ```
 
 ### 점검 모드 전환

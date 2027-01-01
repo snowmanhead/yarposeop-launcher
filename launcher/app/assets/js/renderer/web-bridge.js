@@ -55,6 +55,7 @@
 
         getBootstrapState: () => apiCall('/api/bootstrap', 'POST'),
         refreshAll: () => apiCall('/api/refresh', 'POST'),
+        selectProfile: (profileId) => apiCall('/api/profile/select', 'POST', { profileId }),
 
         installOrUpdate: () => apiCall('/api/install-or-update', 'POST'),
         verifyAndRepair: () => apiCall('/api/verify-repair', 'POST'),

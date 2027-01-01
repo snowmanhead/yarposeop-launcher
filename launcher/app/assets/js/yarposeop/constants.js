@@ -2,11 +2,40 @@
 
 const PUBLIC_KEY_PEM = require('./public-key')
 
+const PROFILES = {
+    prod: {
+        id: 'prod',
+        label: '운영',
+        fullLabel: '운영 서버',
+        instanceId: 'yarposeop',
+        channel: 'stable',
+        serverName: '야르포섭',
+        defaultServerHost: 'yar.mcv.kr',
+        defaultServerPort: 25565
+    },
+    debug: {
+        id: 'debug',
+        label: '디버그',
+        fullLabel: '디버그 서버',
+        instanceId: 'yarposeop-debug',
+        channel: 'debug',
+        serverName: '야르포섭 [디버그]',
+        defaultServerHost: 'localhost',
+        defaultServerPort: 25565
+    }
+}
+
+function getProfileMeta(profileId) {
+    return PROFILES[profileId] || PROFILES.prod
+}
+
 module.exports = {
     APP_NAME: '야르런처',
     APP_ID: 'kr.mcv.yar.launcher',
     BRAND_SHORT: '야르포섭',
     INSTANCE_ID: 'yarposeop',
+    PROFILES,
+    getProfileMeta,
     SERVER_NAME: '야르포섭',
     SERVER_HOST: 'yar.mcv.kr',
     SERVER_PORT: 25565,

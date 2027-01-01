@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "channel": "debug",
+  "release": "1.0.1",
+  "previousRelease": null,
+  "manifestUrl": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.1/manifest.json",
+  "manifestSha256": "0a6cbd159af36bb9c8135706e92ab4f450f87f8aad40a93ba0f2348e2e4e8a75",
+  "minecraft": "1.21.11",
+  "neoforge": "21.11.48",
+  "java": 21,
+  "promotedAt": "2027-01-01T02:04:05.959Z",
+  "history": [],
+  "signatureAlgorithm": "ed25519",
+  "signature": "oM3Ozv3Qsqp6JkcylXvdS7K3il1zY/CRrAbXJuidmsa9uUMp+EdrbZBNkE2t30URX569bubzxEU4kSrGI+UbAQ=="
+}

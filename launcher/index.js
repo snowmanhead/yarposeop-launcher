@@ -82,8 +82,9 @@ function initServices() {
 
 function getSnapshot() {
     const settings = configManager.getPublicSettings()
-    const installed = settings.installedState
-    const maintenanceActive = Boolean(runtimeState.serverStatus?.maintenance?.active)
+    const activeProfile = configManager.getActiveProfile()
+    const installed = configManager.getInstalledState(activeProfile.id)
+    const maintenanceActive = activeProfile.id === 'prod' && Boolean(runtimeState.serverStatus?.maintenance?.active)
     const maintenanceMessage = runtimeState.serverStatus?.maintenance?.message || ''
 
     const buttonState = resolveLauncherButtonState({
@@ -105,6 +106,8 @@ function getSnapshot() {
         appName: APP_NAME,
         appVersion: app.getVersion(),
         discordUrl: DISCORD_INVITE_URL,
+        activeProfile,
+        profiles: settings.profiles,
         settings,
         buttonState,
         isInstalled: runtimeState.isInstalled,
@@ -145,7 +148,7 @@ function broadcastProgress(progress) {
 }
 
 function checkLocalInstalledState() {
-    const installed = configManager.data.installedState
+    const installed = configManager.getInstalledState()
     if (!installed?.minecraft || !installed?.neoforge) {
         runtimeState.isInstalled = false
         return false
@@ -155,9 +158,29 @@ function checkLocalInstalledState() {
     return ok
 }
 
+async function switchProfile(profileId) {
+    if (runtimeState.installing || runtimeState.updating || runtimeState.verifying || runtimeState.gameRunning) {
+        throw new Error('설치·업데이트 또는 게임 실행 중에는 인스턴스를 전환할 수 없습니다.')
+    }
+    const { profile, paths } = configManager.setSelectedProfile(profileId)
+    syncManager = new SyncManager({ paths, logger, allowInsecureHttp: false })
+    neoforgeAdapter = new NeoForgeAdapter({ paths, logger })
+    runtimeState.remotePointer = null
+    runtimeState.remoteManifest = null
+    runtimeState.blockingError = null
+    runtimeState.offline = false
+    runtimeState.offlineMessage = null
+    runtimeState.integrityVerified = false
+    runtimeState.updateRequired = false
+    logger.info('Profile', `Switched active instance profile to '${profile.id}' (channel=${profile.channel}, dir=${paths.instanceDir})`)
+    return refreshMetadataAndStatus()
+}
+
 async function refreshMetadataAndStatus() {
     const releaseUrl = configManager.data.releaseServiceUrl
-    const installed = configManager.data.installedState
+    const activeProfile = configManager.getActiveProfile()
+    const targetServer = configManager.getProfileServer(activeProfile.id)
+    const installed = configManager.getInstalledState(activeProfile.id)
     checkLocalInstalledState()
 
     // Detect Java runtime
@@ -168,9 +191,9 @@ async function refreshMetadataAndStatus() {
         configManager.data.javaPath
     )
 
-    // Fetch release metadata (signed channel pointer + signed immutable manifest)
+    // Fetch release metadata for the active profile's channel (stable vs debug)
     try {
-        const { pointer, manifest } = await syncManager.fetchVerifiedRelease(releaseUrl, DEFAULT_CHANNEL)
+        const { pointer, manifest } = await syncManager.fetchVerifiedRelease(releaseUrl, activeProfile.channel || DEFAULT_CHANNEL)
         runtimeState.remotePointer = pointer
         runtimeState.remoteManifest = manifest
         runtimeState.offline = false
@@ -199,8 +222,7 @@ async function refreshMetadataAndStatus() {
             runtimeState.integrityVerified = !runtimeState.updateRequired
         }
     } catch (err) {
-        logger.warn('Refresh', `Release metadata check failed: ${err.message}`)
-        // Distinguish cryptographic/schema rejection (blocking security error) from network outage (offline mode)
+        logger.warn('Refresh', `Release metadata check failed (${activeProfile.channel}): ${err.message}`)
         const isSecurityError = /서명|해시|traversal|rejected|HTTPS|불일치/i.test(err.message)
         if (isSecurityError) {
             runtimeState.blockingError = err.message
@@ -209,12 +231,11 @@ async function refreshMetadataAndStatus() {
         } else {
             runtimeState.offline = true
             runtimeState.offlineMessage = '업데이트 서버에 연결할 수 없어 최신 버전 확인을 완료하지 못했습니다. 기존 설치된 클라이언트는 그대로 유지됩니다.'
-            // Never silently claim up-to-date while offline (PDF p.3 Error and Recovery States)
             runtimeState.integrityVerified = false
         }
     }
 
-    // Fetch news gracefully (PDF Release Acceptance Checklist: fail gracefully if endpoint unavailable)
+    // Fetch news gracefully
     try {
         runtimeState.news = await syncManager.fetchNews(releaseUrl)
     } catch (err) {
@@ -226,38 +247,38 @@ async function refreshMetadataAndStatus() {
         }
     }
 
-    // Fetch status: for static GitHub/CDN hosts, fetch maintenance.json + direct Minecraft SLP ping to yar.mcv.kr
-    // (zero backend server / zero GCP cost!). For self-hosted Release Service, use /api/v1/status.json.
-    const isStaticHost = /raw\.githubusercontent\.com|github\.io|r2\.dev|storage\.googleapis\.com/i.test(releaseUrl)
+    // Fetch status: for debug profile or static GitHub/CDN hosts, ping the active profile's server directly
+    const isStaticHost = activeProfile.id === 'debug' || /raw\.githubusercontent\.com|github\.io|r2\.dev|storage\.googleapis\.com/i.test(releaseUrl)
     let statusLoaded = false
     if (!isStaticHost) {
         try {
             runtimeState.serverStatus = await syncManager.fetchStatus(releaseUrl)
             statusLoaded = true
         } catch (err) {
-            logger.warn('Refresh', `Status API unavailable (${err.message}); falling back to direct SLP ping to ${SERVER_HOST}:${SERVER_PORT}`)
+            logger.warn('Refresh', `Status API unavailable (${err.message}); falling back to direct SLP ping to ${targetServer.host}:${targetServer.port}`)
         }
     }
 
     if (!statusLoaded) {
         let maintenance = { active: false, title: '', message: '' }
-        try {
-            const m = await syncManager.fetchMaintenance(releaseUrl)
-            if (m && typeof m === 'object') {
-                maintenance = { active: Boolean(m.active), title: m.title || '', message: m.message || '' }
+        if (activeProfile.id === 'prod') {
+            try {
+                const m = await syncManager.fetchMaintenance(releaseUrl)
+                if (m && typeof m === 'object') {
+                    maintenance = { active: Boolean(m.active), title: m.title || '', message: m.message || '' }
+                }
+            } catch {
+                // Optional maintenance.json not present
             }
-        } catch {
-            // Optional maintenance.json not present
         }
 
-        const directPing = await pingMinecraftServer(
-            configManager.data.serverAddress || SERVER_HOST,
-            configManager.data.serverPort || SERVER_PORT
-        )
+        const directPing = await pingMinecraftServer(targetServer.host, targetServer.port)
         runtimeState.serverStatus = {
-            serverName: SERVER_NAME,
-            address: configManager.data.serverAddress || SERVER_HOST,
-            port: configManager.data.serverPort || SERVER_PORT,
+            serverName: targetServer.name || SERVER_NAME,
+            address: targetServer.host,
+            port: targetServer.port,
+            profileId: activeProfile.id,
+            channel: activeProfile.channel,
             online: directPing.online,
             latencyMs: directPing.latencyMs ?? null,
             players: {
@@ -300,9 +321,11 @@ async function runInstallOrUpdate({ forceRepair = false } = {}) {
     broadcastState()
 
     try {
+        const activeProfile = configManager.getActiveProfile()
+        const targetServer = configManager.getProfileServer(activeProfile.id)
         const { pointer, manifest } = await syncManager.fetchVerifiedRelease(
             configManager.data.releaseServiceUrl,
-            DEFAULT_CHANNEL
+            activeProfile.channel || DEFAULT_CHANNEL
         )
         runtimeState.remotePointer = pointer
         runtimeState.remoteManifest = manifest
@@ -320,13 +343,13 @@ async function runInstallOrUpdate({ forceRepair = false } = {}) {
         )
         runtimeState.javaInfo = javaInfo
 
-        // 2. Ensure Minecraft + Official NeoForge runtime in isolated instance
+        // 2. Ensure Minecraft + Official NeoForge runtime in active profile's isolated instance
         await neoforgeAdapter.prepareRuntime({
             mcVersion: manifest.minecraft,
             neoforgeVersion: manifest.neoforge,
             javaCliPath: javaInfo.cliPath,
             forceReinstall: forceRepair,
-            server: manifest.server
+            server: activeProfile.id === 'debug' ? targetServer : (manifest.server || targetServer)
         }, (p) => broadcastProgress({ ...p, percent: Math.min(60, Math.round(20 + (p.percent || 0) * 0.40)) }))
 
         // 3. Synchronize & SHA-256 verify required mods and managed configs
@@ -339,9 +362,10 @@ async function runInstallOrUpdate({ forceRepair = false } = {}) {
             minecraft: manifest.minecraft,
             neoforge: manifest.neoforge,
             java: manifest.java,
+            channel: activeProfile.channel,
             manifestSha256: pointer.manifestSha256,
             installedAt: new Date().toISOString()
-        })
+        }, activeProfile.id)
 
         runtimeState.isInstalled = true
         runtimeState.updateRequired = false
@@ -396,7 +420,7 @@ async function handleLaunchGame() {
         }
     }
 
-    const installed = configManager.data.installedState
+    const installed = configManager.getInstalledState()
     const javaInfo = await detectJavaRuntime(
         configManager.paths.runtimeDir,
         installed.java || DEFAULT_JAVA_MAJOR,
@@ -538,6 +562,9 @@ function registerIpcHandlers() {
     ipcMain.handle('app:refresh', async () => {
         return refreshMetadataAndStatus()
     })
+    ipcMain.handle('profile:select', async (_e, profileId) => {
+        return switchProfile(profileId)
+    })
 
     ipcMain.handle('client:install-or-update', async () => runInstallOrUpdate({ forceRepair: false }))
     ipcMain.handle('client:verify-repair', async () => runInstallOrUpdate({ forceRepair: true }))
@@ -626,9 +653,10 @@ function registerIpcHandlers() {
         return { opened: configManager.paths.instanceDir }
     })
     ipcMain.handle('support:export-bundle', async () => {
-        const defaultName = `yarposeop-diagnostics-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.zip`
+        const activeProfile = configManager.getActiveProfile()
+        const defaultName = `yarposeop-${activeProfile.id}-diagnostics-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.zip`
         const res = await dialog.showSaveDialog(mainWindow, {
-            title: '야르포섭 진단 번들 내보내기 (자동 업로드되지 않습니다)',
+            title: '야르런처 진단 번들 내보내기 (자동 업로드되지 않습니다)',
             defaultPath: path.join(app.getPath('desktop'), defaultName),
             filters: [{ name: 'ZIP Archive', extensions: ['zip'] }]
         })
@@ -638,7 +666,7 @@ function registerIpcHandlers() {
         const out = exportDiagnosticBundle({
             destZipPath: res.filePath,
             paths: configManager.paths,
-            installedState: configManager.data.installedState,
+            installedState: configManager.getInstalledState(),
             javaInfo: runtimeState.javaInfo,
             launcherVersion: app.getVersion(),
             errorSummary: runtimeState.lastErrorSummary || runtimeState.blockingError

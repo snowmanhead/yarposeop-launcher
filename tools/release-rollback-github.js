@@ -30,7 +30,8 @@ function parseArgs(argv) {
 }
 
 async function rollbackGitHub(opts = {}) {
-    const pointerPath = path.join(DIST_DIR, 'channels', 'stable.json')
+    const channel = opts.channel || 'stable'
+    const pointerPath = path.join(DIST_DIR, 'channels', `${channel}.json`)
     if (!fs.existsSync(pointerPath)) {
         throw new Error(`No GitHub channel pointer found at ${pointerPath}`)
     }
@@ -51,7 +52,7 @@ async function rollbackGitHub(opts = {}) {
     const baseUrl = current.manifestUrl.replace(/\/releases\/[^/]+\/manifest\.json$/, '')
     const unsignedPointer = {
         schemaVersion: 1,
-        channel: 'stable',
+        channel,
         release: targetRelease,
         previousRelease: current.release,
         manifestUrl: `${baseUrl}/releases/${encodeURIComponent(targetRelease)}/manifest.json`,
@@ -89,17 +90,17 @@ async function rollbackGitHub(opts = {}) {
     fs.writeFileSync(newsPath, JSON.stringify(news, null, 2), 'utf8')
 
     if (opts.push) {
-        execFileSync('git', ['add', 'distribution/channels/stable.json', 'distribution/news.json'], { cwd: ROOT, stdio: 'inherit' })
-        execFileSync('git', ['commit', '-m', `Rollback stable channel to v${targetRelease}`], { cwd: ROOT, stdio: 'inherit' })
+        execFileSync('git', ['add', `distribution/channels/${channel}.json`, 'distribution/news.json'], { cwd: ROOT, stdio: 'inherit' })
+        execFileSync('git', ['commit', '-m', `Rollback ${channel} channel to v${targetRelease}`], { cwd: ROOT, stdio: 'inherit' })
         execFileSync('git', ['push', 'origin', 'main'], { cwd: ROOT, stdio: 'inherit' })
     }
 
-    console.log(`[GitHubRollback] Reverted stable pointer: ${current.release} -> ${targetRelease}`)
+    console.log(`[GitHubRollback] Reverted '${channel}' pointer: ${current.release} -> ${targetRelease}`)
 }
 
 if (require.main === module) {
     const args = parseArgs(process.argv)
-    rollbackGitHub({ to: args.to, reason: args.reason, push: Boolean(args.push) }).catch((err) => {
+    rollbackGitHub({ channel: args.channel || 'stable', to: args.to, reason: args.reason, push: Boolean(args.push) }).catch((err) => {
         console.error('[GitHubRollback] ERROR:', err.message)
         process.exit(1)
     })

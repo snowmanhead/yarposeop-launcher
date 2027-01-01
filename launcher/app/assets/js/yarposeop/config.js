@@ -7,6 +7,8 @@ const path = require('path')
 const {
     DEFAULT_RELEASE_SERVICE_URL,
     DEFAULT_SUPPORT_URL,
+    PROFILES,
+    getProfileMeta,
     SERVER_HOST,
     SERVER_PORT
 } = require('./constants')
@@ -38,10 +40,6 @@ function getElectronSafeStorage() {
     return null
 }
 
-/**
- * Cross-runtime Windows DPAPI (CurrentUser scope) encryption/decryption.
- * Works identically in BOTH Electron (index.js) and Signed-Runtime Desktop Host (desktop-host.js).
- */
 function winDpapiProtect(plainText) {
     if (process.platform !== 'win32') return null
     try {
@@ -88,30 +86,20 @@ function winDpapiUnprotect(cipherB64) {
 function encryptSecret(plain) {
     if (!plain) return null
     const winEnc = winDpapiProtect(plain)
-    if (winEnc) {
-        return { enc: 'win-dpapi', value: winEnc }
-    }
+    if (winEnc) return { enc: 'win-dpapi', value: winEnc }
     const ss = getElectronSafeStorage()
-    if (ss) {
-        return { enc: 'dpapi', value: ss.encryptString(String(plain)).toString('base64') }
-    }
+    if (ss) return { enc: 'dpapi', value: ss.encryptString(String(plain)).toString('base64') }
     return { enc: 'plain', value: String(plain) }
 }
 
 function decryptSecret(stored) {
     if (!stored) return null
     if (typeof stored === 'string') return stored
-    if (stored.enc === 'win-dpapi') {
-        return winDpapiUnprotect(stored.value)
-    }
+    if (stored.enc === 'win-dpapi') return winDpapiUnprotect(stored.value)
     if (stored.enc === 'dpapi') {
         const ss = getElectronSafeStorage()
         if (ss) {
-            try {
-                return ss.decryptString(Buffer.from(stored.value, 'base64'))
-            } catch {
-                return null
-            }
+            try { return ss.decryptString(Buffer.from(stored.value, 'base64')) } catch { return null }
         }
         return null
     }
@@ -120,20 +108,28 @@ function decryptSecret(stored) {
 
 class YarConfigManager {
     constructor(customRoot) {
-        this.paths = ensureRuntimeLayout(resolveRuntimePaths(customRoot || getDefaultDataRoot()))
+        this._rootDir = path.resolve(customRoot || getDefaultDataRoot())
+        this.paths = ensureRuntimeLayout(resolveRuntimePaths(this._rootDir, 'prod'))
         this._decryptedAccountCache = undefined
         this.data = this._load()
+        // Re-resolve active profile paths after loading saved selectedProfile
+        this.paths = ensureRuntimeLayout(resolveRuntimePaths(this.data.dataRoot || this._rootDir, this.data.selectedProfile))
     }
 
     _defaults() {
         const recMem = computeRecommendedMemoryMB()
         return {
-            schemaVersion: 1,
-            dataRoot: this.paths.root,
+            schemaVersion: 2,
+            dataRoot: this._rootDir,
+            selectedProfile: 'prod',
             releaseServiceUrl: DEFAULT_RELEASE_SERVICE_URL,
             supportUrl: DEFAULT_SUPPORT_URL,
             serverAddress: SERVER_HOST,
             serverPort: SERVER_PORT,
+            profileServers: {
+                prod: { host: PROFILES.prod.defaultServerHost, port: PROFILES.prod.defaultServerPort },
+                debug: { host: PROFILES.debug.defaultServerHost, port: PROFILES.debug.defaultServerPort }
+            },
             memory: {
                 minMB: recMem.minMB,
                 maxMB: recMem.maxMB
@@ -150,7 +146,11 @@ class YarConfigManager {
                 allowPrerelease: false
             },
             account: null,
-            installedState: null
+            installedState: null,
+            installedStates: {
+                prod: null,
+                debug: null
+            }
         }
     }
 
@@ -168,9 +168,32 @@ class YarConfigManager {
             if (parsed.supportUrl === 'https://yar.mcv.kr') {
                 parsed.supportUrl = def.supportUrl
             }
+
+            // Migrate legacy single installedState -> installedStates.prod seamlessly
+            const installedStates = {
+                prod: parsed.installedStates?.prod ?? parsed.installedState ?? null,
+                debug: parsed.installedStates?.debug ?? null
+            }
+            const selectedProfile = PROFILES[parsed.selectedProfile] ? parsed.selectedProfile : 'prod'
+            const profileServers = {
+                prod: {
+                    host: parsed.profileServers?.prod?.host || parsed.serverAddress || PROFILES.prod.defaultServerHost,
+                    port: Number(parsed.profileServers?.prod?.port || parsed.serverPort || PROFILES.prod.defaultServerPort)
+                },
+                debug: {
+                    host: parsed.profileServers?.debug?.host || PROFILES.debug.defaultServerHost,
+                    port: Number(parsed.profileServers?.debug?.port || PROFILES.debug.defaultServerPort)
+                }
+            }
+
             return {
                 ...def,
                 ...parsed,
+                schemaVersion: 2,
+                selectedProfile,
+                profileServers,
+                installedStates,
+                installedState: installedStates[selectedProfile],
                 memory: { ...def.memory, ...(parsed.memory || {}) },
                 window: { ...def.window, ...(parsed.window || {}) },
                 launcherBehavior: { ...def.launcherBehavior, ...(parsed.launcherBehavior || {}) }
@@ -189,11 +212,48 @@ class YarConfigManager {
     }
 
     save() {
+        // Keep legacy installedState mirrored to prod for backward compatibility
+        this.data.installedState = this.data.installedStates.prod
         this._writeRaw(this.data)
     }
 
+    getActiveProfile() {
+        return getProfileMeta(this.data.selectedProfile)
+    }
+
+    getProfileServer(profileId = this.data.selectedProfile) {
+        const meta = getProfileMeta(profileId)
+        const saved = this.data.profileServers?.[meta.id]
+        return {
+            name: meta.serverName,
+            host: saved?.host || meta.defaultServerHost,
+            port: Number(saved?.port || meta.defaultServerPort)
+        }
+    }
+
+    getInstalledState(profileId = this.data.selectedProfile) {
+        const meta = getProfileMeta(profileId)
+        return this.data.installedStates?.[meta.id] || null
+    }
+
+    setInstalledState(state, profileId = this.data.selectedProfile) {
+        const meta = getProfileMeta(profileId)
+        if (!this.data.installedStates) this.data.installedStates = { prod: null, debug: null }
+        this.data.installedStates[meta.id] = state
+        this.save()
+    }
+
+    setSelectedProfile(profileId) {
+        const meta = getProfileMeta(profileId)
+        this.data.selectedProfile = meta.id
+        this.paths = ensureRuntimeLayout(resolveRuntimePaths(this.data.dataRoot || this._rootDir, meta.id))
+        this.save()
+        return { profile: meta, paths: this.paths }
+    }
+
     setDataRoot(newRoot) {
-        const nextPaths = ensureRuntimeLayout(resolveRuntimePaths(newRoot))
+        const nextPaths = ensureRuntimeLayout(resolveRuntimePaths(newRoot, this.data.selectedProfile))
+        this._rootDir = nextPaths.root
         this.paths = nextPaths
         this.data.dataRoot = nextPaths.root
         this.save()
@@ -202,18 +262,32 @@ class YarConfigManager {
 
     getPublicSettings() {
         const bounds = getSystemMemoryBoundsMB()
+        const activeProfile = this.getActiveProfile()
+        const activeServer = this.getProfileServer(activeProfile.id)
         return {
             dataRoot: this.paths.root,
             instanceDir: this.paths.instanceDir,
+            selectedProfile: activeProfile.id,
+            activeProfile,
+            profiles: Object.values(PROFILES).map((p) => ({
+                ...p,
+                server: this.getProfileServer(p.id),
+                installedState: this.getInstalledState(p.id)
+            })),
+            profileServers: {
+                prod: { ...this.getProfileServer('prod') },
+                debug: { ...this.getProfileServer('debug') }
+            },
             releaseServiceUrl: this.data.releaseServiceUrl,
             supportUrl: this.data.supportUrl,
-            serverAddress: this.data.serverAddress,
-            serverPort: this.data.serverPort,
+            serverAddress: activeServer.host,
+            serverPort: activeServer.port,
             memory: { ...this.data.memory, ...bounds },
             javaPath: this.data.javaPath,
             window: { ...this.data.window },
             launcherBehavior: { ...this.data.launcherBehavior },
-            installedState: this.data.installedState,
+            installedState: this.getInstalledState(activeProfile.id),
+            installedStates: { ...this.data.installedStates },
             account: this.getPublicAccount()
         }
     }
@@ -224,6 +298,13 @@ class YarConfigManager {
         }
         if (typeof patch.javaPath === 'string' && patch.javaPath.trim()) {
             this.data.javaPath = patch.javaPath.trim()
+        }
+        if (patch.debugServer) {
+            const host = typeof patch.debugServer.host === 'string' && patch.debugServer.host.trim()
+                ? patch.debugServer.host.trim()
+                : this.data.profileServers.debug.host
+            const port = Math.max(1, Math.min(65535, Number(patch.debugServer.port) || this.data.profileServers.debug.port))
+            this.data.profileServers.debug = { host, port }
         }
         if (patch.memory) {
             const bounds = getSystemMemoryBoundsMB()
@@ -298,9 +379,7 @@ class YarConfigManager {
     }
 
     getDecryptedAccount() {
-        if (this._decryptedAccountCache !== undefined) {
-            return this._decryptedAccountCache
-        }
+        if (this._decryptedAccountCache !== undefined) return this._decryptedAccountCache
         const a = this.data.account
         if (!a) {
             this._decryptedAccountCache = null
@@ -309,14 +388,10 @@ class YarConfigManager {
         const accessToken = decryptSecret(a.accessToken)
         const msAccess = decryptSecret(a.microsoft?.access_token)
         const msRefresh = decryptSecret(a.microsoft?.refresh_token)
-
-        // If stored token came from an incompatible runtime (e.g. legacy Electron-only safeStorage)
-        // and neither accessToken nor refresh_token can be decrypted, treat as unusable session.
         if (!accessToken && !msRefresh) {
             this._decryptedAccountCache = null
             return null
         }
-
         const decrypted = {
             type: a.type,
             uuid: a.uuid,
@@ -331,14 +406,9 @@ class YarConfigManager {
             }
         }
         this._decryptedAccountCache = decrypted
-
-        // Auto-upgrade legacy Electron 'dpapi' format to cross-runtime 'win-dpapi' whenever decrypted inside Electron
         if (a.accessToken?.enc === 'dpapi' && process.platform === 'win32') {
-            try {
-                this.setMicrosoftAccount(decrypted)
-            } catch {}
+            try { this.setMicrosoftAccount(decrypted) } catch {}
         }
-
         return decrypted
     }
 
@@ -350,11 +420,6 @@ class YarConfigManager {
             uuid: acct.uuid,
             displayName: acct.displayName
         }
-    }
-
-    setInstalledState(state) {
-        this.data.installedState = state
-        this.save()
     }
 }
 

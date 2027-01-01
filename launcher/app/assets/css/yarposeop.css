@@ -468,9 +468,64 @@ input, select, textarea {
 
 /* Right Status & Play Card */
 .status-play-card {
-    padding: 22px 20px 18px;
+    padding: 16px 20px 18px;
     display: flex;
     flex-direction: column;
+}
+
+.status-play-card.is-debug {
+    border-color: #c4b5fd;
+    background: linear-gradient(180deg, #faf8ff 0%, #ffffff 34%);
+}
+
+.profile-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.profile-tab {
+    border: none;
+    border-radius: 9px;
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 140ms ease;
+}
+
+.profile-tab:hover {
+    color: var(--text-primary);
+}
+
+.profile-tab.active[data-profile="prod"] {
+    background: var(--gold-soft);
+    color: var(--text-primary);
+    box-shadow: 0 2px 6px rgba(245, 196, 47, 0.25);
+}
+
+.profile-tab.active[data-profile="debug"] {
+    background: #ede9fe;
+    color: #5b21b6;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.18);
+}
+
+.channel-badge {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: #ede9fe;
+    color: #6d28d9;
 }
 
 .sp-status-row {

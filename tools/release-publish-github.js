@@ -111,13 +111,17 @@ async function buildAndPublishGitHubRelease(opts = {}) {
         throw new Error('Missing valid --repo <owner>/<repo> (e.g., --repo chae/yarposeop-modpack)')
     }
     const branch = opts.branch || 'main'
+    const channel = opts.channel || 'stable'
     const releaseId = opts.release || '1.0.0'
-    const tag = opts.tag || `modpack-v${releaseId}`
+    const tag = opts.tag || (channel === 'stable' ? `modpack-v${releaseId}` : `modpack-${channel}-v${releaseId}`)
     const upload = opts.upload !== false
     const serviceConfig = JSON.parse(fs.readFileSync(SERVICE_CONFIG_PATH, 'utf8'))
     const minecraft = opts.minecraft || serviceConfig.defaults.minecraft || '1.21.11'
     const neoforge = opts.neoforge || serviceConfig.defaults.neoforge || '21.11.48'
     const javaMajor = Number(opts.java || serviceConfig.defaults.java || 21)
+    const serverHost = opts.serverHost || (channel === 'debug' ? 'localhost' : (serviceConfig.minecraftServer?.host || 'yar.mcv.kr'))
+    const serverPort = Number(opts.serverPort || serviceConfig.minecraftServer?.port || 25565)
+    const serverName = channel === 'debug' ? '야르포섭 [디버그]' : (serviceConfig.minecraftServer?.name || '야르포섭')
     const modsSourceDir = path.resolve(opts.modsDir || serviceConfig.sourcePaths.clientModpackDir)
     const configsSourceDir = path.resolve(opts.configsDir || serviceConfig.sourcePaths.serverConfigDir)
 
@@ -220,16 +224,16 @@ async function buildAndPublishGitHubRelease(opts = {}) {
 
     const unsignedManifest = {
         schemaVersion: 1,
-        channel: 'stable',
+        channel,
         release: releaseId,
         createdAt: new Date().toISOString(),
         minecraft,
         neoforge,
         java: javaMajor,
         server: {
-            name: serviceConfig.minecraftServer?.name || '야르포섭',
-            host: serviceConfig.minecraftServer?.host || 'yar.mcv.kr',
-            port: serviceConfig.minecraftServer?.port || 25565
+            name: serverName,
+            host: serverHost,
+            port: serverPort
         },
         managedDirectories: ['mods', 'config'],
         files: manifestFiles
@@ -241,8 +245,8 @@ async function buildAndPublishGitHubRelease(opts = {}) {
     fs.writeFileSync(manifestPath, JSON.stringify(signedManifest, null, 2), 'utf8')
     const { sha256: manifestSha256 } = await hashFileSha256(manifestPath)
 
-    // Update atomic signed stable channel pointer (preserving previousRelease for rollback)
-    const pointerPath = path.join(DIST_DIR, 'channels', 'stable.json')
+    // Update atomic signed channel pointer (channels/stable.json or channels/debug.json)
+    const pointerPath = path.join(DIST_DIR, 'channels', `${channel}.json`)
     let previousRelease = null
     let history = []
     if (fs.existsSync(pointerPath)) {
@@ -260,7 +264,7 @@ async function buildAndPublishGitHubRelease(opts = {}) {
 
     const unsignedPointer = {
         schemaVersion: 1,
-        channel: 'stable',
+        channel,
         release: releaseId,
         previousRelease,
         manifestUrl: `${rawBaseUrl}/releases/${encodeURIComponent(releaseId)}/manifest.json`,
@@ -296,8 +300,9 @@ async function buildAndPublishGitHubRelease(opts = {}) {
             runCmd('gh', [
                 'release', 'create', tag,
                 '--repo', repo,
-                '--title', `야르포섭 모드팩 v${releaseId} (MC ${minecraft} / NeoForge ${neoforge})`,
-                '--notes', `야르포섭 전용 런처 공식 모드팩 v${releaseId}\n- Minecraft: ${minecraft}\n- NeoForge: ${neoforge}\n- Java: ${javaMajor}\n- 서버 주소: yar.mcv.kr`
+                '--latest=false',
+                '--title', `야르포섭 모드팩 [${channel}] v${releaseId} (MC ${minecraft} / NeoForge ${neoforge})`,
+                '--notes', `야르런처 공식 모드팩 (${channel} 채널) v${releaseId}\n- Minecraft: ${minecraft}\n- NeoForge: ${neoforge}\n- Java: ${javaMajor}\n- 서버 주소: ${serverHost}:${serverPort}`
             ])
         }
 
@@ -323,10 +328,15 @@ async function buildAndPublishGitHubRelease(opts = {}) {
 if (require.main === module) {
     const args = parseArgs(process.argv)
     buildAndPublishGitHubRelease({
-        repo: args.repo,
+        repo: args.repo || 'snowmanhead/yarposeop-launcher',
         branch: args.branch || 'main',
+        channel: args.channel || 'stable',
         release: args.release || '1.0.0',
         tag: args.tag,
+        serverHost: args['server-host'],
+        serverPort: args['server-port'],
+        modsDir: args['mods-dir'],
+        configsDir: args['configs-dir'],
         upload: args['no-upload'] ? false : true
     }).catch((err) => {
         console.error('[GitHubPublish] ERROR:', err.message)
