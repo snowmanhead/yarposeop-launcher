@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:33:03.533Z",
+  "updatedAt": "2027-01-01T05:26:18.748Z",
   "links": [
     {
       "id": "discord",
@@ -9,9 +9,18 @@
   ],
   "items": [
     {
-      "id": "update-1.0.2",
+      "id": "update-1.0.3",
       "category": "patch",
       "pinned": true,
+      "title": "모드팩 v1.0.3 업데이트 안내",
+      "date": "2027-01-01",
+      "summary": "신규 모드 추가: spacecontent-1.6.0.jar (Moon Dimension & Sea Temple Legends)",
+      "body": "모드팩 v1.0.3 업데이트가 배포되었습니다. 야르런처에서 '업데이트' 버튼을 누르면 변경된 모드만 자동으로 동기화됩니다. (신규 모드 추가: spacecontent-1.6.0.jar (Moon Dimension & Sea Temple Legends))"
+    },
+    {
+      "id": "update-1.0.2",
+      "category": "patch",
+      "pinned": false,
       "title": "모드팩 v1.0.2 업데이트 안내",
       "date": "2027-01-01",
       "summary": "리소스팩(Fancy GUI Overhaul Dark) 클라이언트 내장 배포 — 모드팩과 함께 자동 다운로드·적용되며 서버 접속 시 별도 다운로드 없이 즉시 입장",

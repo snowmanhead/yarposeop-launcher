@@ -1,0 +1,882 @@
+{
+    "shop_id":  "custom_crops_shop",
+    "title":  "커스텀 농작물 상점",
+    "categories":  [
+                       {
+                           "id":  "seeds",
+                           "name":  "특수 씨앗",
+                           "icon":  "customcrops:strawberry_seeds",
+                           "sort_order":  1
+                       },
+                       {
+                           "id":  "tools",
+                           "name":  "물뿌리개·스프링클러",
+                           "icon":  "customcrops:diamond_watering_can",
+                           "sort_order":  2
+                       },
+                       {
+                           "id":  "planters",
+                           "name":  "경작지",
+                           "icon":  "customcrops:oak_planter",
+                           "sort_order":  3
+                       },
+                       {
+                           "id":  "crops",
+                           "name":  "수확 농작물",
+                           "icon":  "customcrops:strawberry",
+                           "sort_order":  4
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "artichoke",
+                         "category":  "crops",
+                         "item":  "customcrops:artichoke",
+                         "display_name":  "아티초크",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "artichoke_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:artichoke_seeds",
+                         "display_name":  "아티초크 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "asparagus",
+                         "category":  "crops",
+                         "item":  "customcrops:asparagus",
+                         "display_name":  "아스파라거스",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "asparagus_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:asparagus_seeds",
+                         "display_name":  "아스파라거스 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "banana",
+                         "category":  "crops",
+                         "item":  "customcrops:banana",
+                         "display_name":  "바나나",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "banana_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:banana_seeds",
+                         "display_name":  "바나나 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "bell_pepper",
+                         "category":  "crops",
+                         "item":  "customcrops:bell_pepper",
+                         "display_name":  "파프리카",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "bell_pepper_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:bell_pepper_seeds",
+                         "display_name":  "파프리카 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "blueberry",
+                         "category":  "crops",
+                         "item":  "customcrops:blueberry",
+                         "display_name":  "블루베리",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "blueberry_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:blueberry_seeds",
+                         "display_name":  "블루베리 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "broccoli",
+                         "category":  "crops",
+                         "item":  "customcrops:broccoli",
+                         "display_name":  "브로콜리",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "broccoli_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:broccoli_seeds",
+                         "display_name":  "브로콜리 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "cabbage",
+                         "category":  "crops",
+                         "item":  "customcrops:cabbage",
+                         "display_name":  "양배추",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "cabbage_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:cabbage_seeds",
+                         "display_name":  "양배추 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "chili_pepper",
+                         "category":  "crops",
+                         "item":  "customcrops:chili_pepper",
+                         "display_name":  "고추",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "chili_pepper_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:chili_pepper_seeds",
+                         "display_name":  "고추 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "copper_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:copper_sprinkler",
+                         "display_name":  "구리 스프링클러",
+                         "price":  720,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "copper_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:copper_watering_can",
+                         "display_name":  "구리 물뿌리개",
+                         "price":  1800,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "corn",
+                         "category":  "crops",
+                         "item":  "customcrops:corn",
+                         "display_name":  "옥수수",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "corn_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:corn_seeds",
+                         "display_name":  "옥수수 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "daikon",
+                         "category":  "crops",
+                         "item":  "customcrops:daikon",
+                         "display_name":  "무",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "daikon_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:daikon_seeds",
+                         "display_name":  "무 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "diamond_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:diamond_sprinkler",
+                         "display_name":  "다이아몬드 스프링클러",
+                         "price":  2800,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "diamond_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:diamond_watering_can",
+                         "display_name":  "다이아몬드 물뿌리개",
+                         "price":  7000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "eggplant",
+                         "category":  "crops",
+                         "item":  "customcrops:eggplant",
+                         "display_name":  "가지",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "eggplant_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:eggplant_seeds",
+                         "display_name":  "가지 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "garlic",
+                         "category":  "crops",
+                         "item":  "customcrops:garlic",
+                         "display_name":  "마늘",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "garlic_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:garlic_seeds",
+                         "display_name":  "마늘 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "ginseng",
+                         "category":  "crops",
+                         "item":  "customcrops:ginseng",
+                         "display_name":  "인삼",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "ginseng_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:ginseng_seeds",
+                         "display_name":  "인삼 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "golden_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:golden_sprinkler",
+                         "display_name":  "금 스프링클러",
+                         "price":  1800,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "golden_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:golden_watering_can",
+                         "display_name":  "금 물뿌리개",
+                         "price":  4500,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "grape",
+                         "category":  "crops",
+                         "item":  "customcrops:grape",
+                         "display_name":  "포도",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "grape_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:grape_seeds",
+                         "display_name":  "포도 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "green_onion",
+                         "category":  "crops",
+                         "item":  "customcrops:green_onion",
+                         "display_name":  "대파",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "green_onion_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:green_onion_seeds",
+                         "display_name":  "대파 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "iron_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:iron_sprinkler",
+                         "display_name":  "철 스프링클러",
+                         "price":  1000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "iron_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:iron_watering_can",
+                         "display_name":  "철 물뿌리개",
+                         "price":  2500,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "lemon",
+                         "category":  "crops",
+                         "item":  "customcrops:lemon",
+                         "display_name":  "레몬",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "lemon_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:lemon_seeds",
+                         "display_name":  "레몬 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "mango",
+                         "category":  "crops",
+                         "item":  "customcrops:mango",
+                         "display_name":  "망고",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "mango_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:mango_seeds",
+                         "display_name":  "망고 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "melon",
+                         "category":  "crops",
+                         "item":  "customcrops:melon",
+                         "display_name":  "멜론",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "melon_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:melon_seeds",
+                         "display_name":  "멜론 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "napa_cabbage",
+                         "category":  "crops",
+                         "item":  "customcrops:napa_cabbage",
+                         "display_name":  "배추",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "napa_cabbage_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:napa_cabbage_seeds",
+                         "display_name":  "배추 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "netherite_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:netherite_sprinkler",
+                         "display_name":  "네더라이트 스프링클러",
+                         "price":  4800,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "netherite_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:netherite_watering_can",
+                         "display_name":  "네더라이트 물뿌리개",
+                         "price":  12000,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "onion",
+                         "category":  "crops",
+                         "item":  "customcrops:onion",
+                         "display_name":  "양파",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "onion_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:onion_seeds",
+                         "display_name":  "양파 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "orange",
+                         "category":  "crops",
+                         "item":  "customcrops:orange",
+                         "display_name":  "오렌지",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "orange_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:orange_seeds",
+                         "display_name":  "오렌지 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "pea",
+                         "category":  "crops",
+                         "item":  "customcrops:pea",
+                         "display_name":  "완두콩",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "pea_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:pea_seeds",
+                         "display_name":  "완두콩 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "peach",
+                         "category":  "crops",
+                         "item":  "customcrops:peach",
+                         "display_name":  "복숭아",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "peach_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:peach_seeds",
+                         "display_name":  "복숭아 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "pineapple",
+                         "category":  "crops",
+                         "item":  "customcrops:pineapple",
+                         "display_name":  "파인애플",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "pineapple_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:pineapple_seeds",
+                         "display_name":  "파인애플 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "rice",
+                         "category":  "crops",
+                         "item":  "customcrops:rice",
+                         "display_name":  "벼",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "rice_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:rice_seeds",
+                         "display_name":  "벼 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "soil_surveyor",
+                         "category":  "tools",
+                         "item":  "customcrops:soil_surveyor",
+                         "display_name":  "토양 조사기 (Soil Surveyor)",
+                         "price":  80,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "spinach",
+                         "category":  "crops",
+                         "item":  "customcrops:spinach",
+                         "display_name":  "시금치",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "spinach_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:spinach_seeds",
+                         "display_name":  "시금치 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "stone_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:stone_sprinkler",
+                         "display_name":  "돌 스프링클러",
+                         "price":  480,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "stone_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:stone_watering_can",
+                         "display_name":  "돌 물뿌리개",
+                         "price":  1200,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "strawberry",
+                         "category":  "crops",
+                         "item":  "customcrops:strawberry",
+                         "display_name":  "딸기",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "strawberry_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:strawberry_seeds",
+                         "display_name":  "딸기 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "tomato",
+                         "category":  "crops",
+                         "item":  "customcrops:tomato",
+                         "display_name":  "토마토",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "tomato_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:tomato_seeds",
+                         "display_name":  "토마토 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "turnip",
+                         "category":  "crops",
+                         "item":  "customcrops:turnip",
+                         "display_name":  "순무",
+                         "price":  60,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "신선한 커스텀 수확 농작물"
+                     },
+                     {
+                         "id":  "turnip_seeds",
+                         "category":  "seeds",
+                         "item":  "customcrops:turnip_seeds",
+                         "display_name":  "순무 씨앗",
+                         "price":  4,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 씨앗"
+                     },
+                     {
+                         "id":  "wooden_sprinkler",
+                         "category":  "tools",
+                         "item":  "customcrops:wooden_sprinkler",
+                         "display_name":  "나무 스프링클러",
+                         "price":  320,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "wooden_watering_can",
+                         "category":  "tools",
+                         "item":  "customcrops:wooden_watering_can",
+                         "display_name":  "나무 물뿌리개",
+                         "price":  800,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 관리·관수 장비"
+                     },
+                     {
+                         "id":  "oak_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:oak_planter",
+                         "display_name":  "참나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "spruce_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:spruce_planter",
+                         "display_name":  "가문비나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "birch_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:birch_planter",
+                         "display_name":  "자작나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "jungle_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:jungle_planter",
+                         "display_name":  "정글나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "acacia_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:acacia_planter",
+                         "display_name":  "아카시아나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "dark_oak_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:dark_oak_planter",
+                         "display_name":  "짙은 참나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "mangrove_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:mangrove_planter",
+                         "display_name":  "맹그로브나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "cherry_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:cherry_planter",
+                         "display_name":  "벚나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "bamboo_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:bamboo_planter",
+                         "display_name":  "대나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "crimson_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:crimson_planter",
+                         "display_name":  "진홍빛 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "warped_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:warped_planter",
+                         "display_name":  "뒤틀린 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     },
+                     {
+                         "id":  "pale_oak_planter",
+                         "category":  "planters",
+                         "item":  "customcrops:pale_oak_planter",
+                         "display_name":  "창백한 참나무 경작지",
+                         "price":  100,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "커스텀 농작물 재배용 경작지"
+                     }
+                 ]
+}

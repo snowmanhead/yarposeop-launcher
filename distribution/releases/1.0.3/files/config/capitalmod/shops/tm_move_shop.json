@@ -1,0 +1,51 @@
+{
+    "shop_id":  "tm_move_shop",
+    "title":  "기술 연구·기술머신 상점",
+    "categories":  [
+                       {
+                           "id":  "tm_supplies",
+                           "name":  "기술머신·연구 기자재",
+                           "icon":  "cobblemon:blank_tm",
+                           "sort_order":  1
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "blank_tm",
+                         "category":  "tm_supplies",
+                         "item":  "cobblemon:blank_tm",
+                         "display_name":  "빈 기술머신(Blank TM)",
+                         "price":  2500,
+                         "sell_price":  1250,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "기술머신 제작 및 기술 기록용 빈 디스크",
+                         "sort_order":  1,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "tm_machine",
+                         "category":  "tm_supplies",
+                         "item":  "cobblemon:tm_machine",
+                         "display_name":  "휴대용 기술머신 장치",
+                         "price":  15000,
+                         "sell_price":  7500,
+                         "stock":  4,
+                         "max_per_purchase":  -1,
+                         "description":  "개인 연구소용 기술머신 제작 장치",
+                         "sort_order":  2,
+                         "enabled":  true
+                     },
+                     {
+                         "id":  "writable_book",
+                         "category":  "tm_supplies",
+                         "item":  "minecraft:writable_book",
+                         "display_name":  "기술 연구 노트",
+                         "price":  150,
+                         "sell_price":  0,
+                         "description":  "포켓몬 기술 조합 기록용 노트",
+                         "sort_order":  3,
+                         "enabled":  true
+                     }
+                 ]
+}
