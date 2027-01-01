@@ -86,23 +86,9 @@ function renderState(state) {
     if (!state) return
     currentState = state
 
-    const { settings, buttonState, serverStatus, news, pinnedVersions, javaInfo, activeProfile } = state
-    const isDebug = activeProfile?.id === 'debug'
+    const { settings, buttonState, serverStatus, news, pinnedVersions, javaInfo } = state
 
-    $('sidebar-version').textContent = `v${state.appVersion || '1.0.0'}`
-
-    // Profile switcher tabs (운영 vs 디버그)
-    const spCard = $('status-play-card')
-    if (spCard) spCard.classList.toggle('is-debug', isDebug)
-    const prodBtn = $('btn-profile-prod')
-    const debugBtn = $('btn-profile-debug')
-    if (prodBtn) prodBtn.classList.toggle('active', !isDebug)
-    if (debugBtn) debugBtn.classList.toggle('active', isDebug)
-    const chBadge = $('home-channel-badge')
-    if (chBadge) {
-        chBadge.classList.toggle('hidden', !isDebug)
-        chBadge.textContent = isDebug ? 'DEBUG' : ''
-    }
+    $('sidebar-version').textContent = `v${state.appVersion || '1.0.4'}`
 
     // Account state
     const acct = settings?.account
@@ -170,10 +156,7 @@ function renderState(state) {
     $('home-nf-ver').textContent = pinnedVersions.neoforge
     const packVer = state.remoteRelease || state.installedRelease || '1.0.0'
     $('home-modpack-ver').textContent = packVer.startsWith('v') ? packVer : `v${packVer}`
-    const addrDisplay = serverStatus?.address
-        ? (serverStatus.port && Number(serverStatus.port) !== 25565 ? `${serverStatus.address}:${serverStatus.port}` : serverStatus.address)
-        : (settings?.serverAddress || 'yar.mcv.kr')
-    $('footer-server-addr').textContent = isDebug ? `[디버그] ${addrDisplay}` : addrDisplay
+    $('footer-server-addr').textContent = serverStatus?.address || settings?.serverAddress || 'yar.mcv.kr'
 
     // Primary CTA Button (strict 7-state PDF logic)
     const cta = $('btn-primary-cta')
@@ -294,21 +277,16 @@ function renderState(state) {
         ? `${serverStatus.players?.online ?? 0} / ${serverStatus.players?.max ?? 0}`
         : '-- / --'
     $('st-motd').textContent = serverStatus?.motd || '야르포섭 공식 서버'
-    $('st-address').textContent = addrDisplay
+    $('st-address').textContent = serverStatus?.address || 'yar.mcv.kr'
     $('st-mc').textContent = serverStatus?.versions?.minecraft || pinnedVersions.minecraft
     $('st-nf').textContent = serverStatus?.versions?.neoforge || pinnedVersions.neoforge
-    $('st-modpack').textContent = `${serverStatus?.versions?.modpack || packVer} (${activeProfile?.channel || 'stable'})`
+    $('st-modpack').textContent = serverStatus?.versions?.modpack || packVer
     $('st-java').textContent = javaInfo ? `Java ${javaInfo.rawVersion}` : `Java ${pinnedVersions.java}`
 
     // Settings screen
     if (settings) {
         $('input-data-root').value = settings.dataRoot
-        $('settings-instance-path').textContent = `활성 격리 인스턴스 (${activeProfile?.label || '운영'}): ${settings.instanceDir}`
-        const dbgSrv = settings.profileServers?.debug
-        if (dbgSrv) {
-            if ($('input-debug-host')) $('input-debug-host').value = dbgSrv.host || 'localhost'
-            if ($('input-debug-port')) $('input-debug-port').value = dbgSrv.port || 25565
-        }
+        $('settings-instance-path').textContent = `격리 인스턴스: ${settings.instanceDir}`
         const minSlider = $('range-min-ram')
         const maxSlider = $('range-max-ram')
         minSlider.min = settings.memory.minAllowed
@@ -331,7 +309,7 @@ function renderState(state) {
     }
 
     // Support screen
-    if ($('sup-profile')) $('sup-profile').textContent = `${activeProfile?.label || '운영'} (${activeProfile?.channel || 'stable'}) · v${state.appVersion}`
+    if ($('sup-launcher-ver')) $('sup-launcher-ver').textContent = state.appVersion
     $('sup-release-id').textContent = state.installedRelease || '미설치'
     $('sup-mc-nf').textContent = `${pinnedVersions.minecraft} / NF ${pinnedVersions.neoforge}`
     $('sup-java').textContent = javaInfo ? javaInfo.rawVersion : '미감지'
@@ -407,21 +385,6 @@ $('btn-status-refresh').onclick = async () => {
     renderState(await api.refreshAll())
     showToast('서버 상태를 갱신했습니다.')
 }
-
-// Profile switcher (운영 / 디버그)
-document.querySelectorAll('.profile-tab').forEach((tab) => {
-    tab.addEventListener('click', async () => {
-        const targetProfile = tab.dataset.profile
-        if (!targetProfile || targetProfile === currentState?.activeProfile?.id) return
-        try {
-            showToast(targetProfile === 'debug' ? '디버그 인스턴스로 전환합니다...' : '운영 인스턴스로 전환합니다...')
-            const nextState = await api.selectProfile(targetProfile)
-            renderState(nextState)
-        } catch (err) {
-            showToast(err.message || '인스턴스 전환에 실패했습니다.')
-        }
-    })
-})
 
 // Navigation
 document.querySelectorAll('[data-nav]').forEach((btn) => {
@@ -524,11 +487,7 @@ $('btn-save-settings').onclick = async () => {
             launcherBehavior: {
                 onGameLaunch: $('select-launch-behavior').value
             },
-            releaseServiceUrl: $('input-release-url').value,
-            debugServer: {
-                host: $('input-debug-host')?.value || 'localhost',
-                port: Number($('input-debug-port')?.value) || 25565
-            }
+            releaseServiceUrl: $('input-release-url').value
         })
         await api.refreshAll()
         showToast('설정이 저장되었습니다.')
@@ -561,8 +520,7 @@ $('btn-export-bundle').onclick = async () => {
 }
 
 $('btn-support-reset').onclick = async () => {
-    const label = currentState?.activeProfile?.label || '운영'
-    const ok = window.confirm(`[${label}] 인스턴스의 모드·설정·런타임 파일을 초기화합니다. 다른 인스턴스와 플레이어 월드(saves)는 보존됩니다. 계속할까요?`)
+    const ok = window.confirm('모드·설정·런타임 파일을 초기화합니다. 플레이어 월드(saves)는 보존됩니다. 계속할까요?')
     if (!ok) return
     try {
         await api.resetInstance({ preserveSaves: true })

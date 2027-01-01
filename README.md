@@ -20,36 +20,28 @@
 - Java Runtime: `Java 21 (64-bit)` (자동 감지 + 미설치 시 Adoptium Temurin 21 JRE 자동 설치)
 - 격리 설치 경로: `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop` (표준 `.minecraft` 미사용)
 
-## 격리 인스턴스 분리 (운영 / 디버그)
+## 운영자 디버그(솔로 월드) & 운영 반영 워크플로
 
-런처 홈 우측 상단의 **`운영` / `디버그`** 탭으로 두 독립 인스턴스를 전환할 수 있습니다. 모드·설정·세이브·로그가 완전히 분리됩니다.
+플레이어가 사용하는 **야르런처**는 오직 **운영 서버(`yar.mcv.kr`, `instances/yarposeop`) 전용**으로 유지되며 디버그 메뉴가 노출되지 않습니다.
+운영자는 아래 2개 전용 도구로 **별도 디버그 인스턴스(`instances/yarposeop-debug`)**에서 솔로플레이 새 월드로 모드를 테스트한 뒤, 검증 완료 시 운영용으로 바로 반영합니다.
 
-| 프로필 | 채널 포인터 | 기본 접속 서버 | 로컬 인스턴스 경로 |
-|---|---|---|---|
-| **운영 (`prod`)** | `distribution/channels/stable.json` | `yar.mcv.kr:25565` | `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop` |
-| **디버그 (`debug`)** | `distribution/channels/debug.json` | `localhost:25565` (설정에서 변경 가능) | `%LOCALAPPDATA%\YarposeopLauncher\instances\yarposeop-debug` |
+1. **디버그 솔로플레이 실행** (`Start-Debug-Client.cmd` 더블클릭 또는 아래 명령):
+   ```powershell
+   # 운영 인스턴스(yarposeop)를 전혀 건드리지 않고 yarposeop-debug에서 로컬 모드팩 즉시 실행
+   npm run debug:launch
 
-## 운영자 모드팩 업데이트 / 디버그 검증 / 승격 / 롤백 (GitHub)
-
-```powershell
-# 1) 먼저 디버그 채널에만 테스트 빌드 배포 (운영 플레이어 영향 없음)
-node tools/release-publish-github.js --repo snowmanhead/yarposeop-launcher --channel debug --release 1.0.2
-git add distribution
-git commit -m "Publish debug modpack v1.0.2"
-git push origin main
-
-# 2) 야르런처에서 '디버그' 인스턴스로 테스트 완료 후 운영(stable) 채널로 승격
-node tools/release-promote-github.js --channel stable --release 1.0.2 --push
-
-# (또는 운영 채널에 바로 배포)
-node tools/release-publish-github.js --repo snowmanhead/yarposeop-launcher --channel stable --release 1.0.2
-git add distribution
-git commit -m "Release modpack v1.0.2"
-git push origin main
-
-# 3) 채널별 긴급 롤백 (stable 또는 debug)
-node tools/release-rollback-github.js --channel stable --push --reason "이전 안정 빌드로 복원합니다."
-```
+   # 디버그 세이브를 비우고 완전히 새 월드로 테스트할 때
+   npm run debug:fresh
+   ```
+2. **테스트 완료 후 운영 서버(전 플레이어)에 원클릭 반영** (`Publish-Mods-To-Prod.cmd` 더블클릭 또는 아래 명령):
+   ```powershell
+   # 변경된 모드 자동 감지 -> 버전 자동 증가 -> GitHub 업로드 및 stable 반영
+   npm run prod:publish
+   ```
+3. **긴급 롤백**:
+   ```powershell
+   node tools/release-rollback-github.js --channel stable --push --reason "이전 안정 빌드로 복원합니다."
+   ```
 
 ### 점검 모드 전환
 

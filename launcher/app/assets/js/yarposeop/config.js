@@ -174,7 +174,8 @@ class YarConfigManager {
                 prod: parsed.installedStates?.prod ?? parsed.installedState ?? null,
                 debug: parsed.installedStates?.debug ?? null
             }
-            const selectedProfile = PROFILES[parsed.selectedProfile] ? parsed.selectedProfile : 'prod'
+            // Player launcher always defaults to production ('prod')
+            const selectedProfile = 'prod'
             const profileServers = {
                 prod: {
                     host: parsed.profileServers?.prod?.host || parsed.serverAddress || PROFILES.prod.defaultServerHost,
