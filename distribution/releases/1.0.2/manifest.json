@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "release": "1.0.2",
+  "createdAt": "2027-01-01T02:31:37.725Z",
+  "minecraft": "1.21.11",
+  "neoforge": "21.11.48",
+  "java": 21,
+  "server": {
+    "name": "야르포섭",
+    "host": "yar.mcv.kr",
+    "port": 25565
+  },
+  "managedDirectories": [
+    "mods",
+    "config",
+    "resourcepacks"
+  ],
+  "files": [
+    {
+      "path": "mods/armourvanity-0.1.2.jar",
+      "size": 719560,
+      "sha256": "3c80578862a1110e5b259087726712c94de428e6e1cf552ecbdf870ee06802e2",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/armourvanity-0.1.2.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/ATM-x-MSD-v5.0+1.21.11-neoforge.jar",
+      "size": 7747150,
+      "sha256": "8ca32db0a9088903ec89f555e75cb9552e61d22e8e51de38a8b90296da47ee49",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/ATM-x-MSD-v5.0%2B1.21.11-neoforge.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/buriedalive-1.2.1.jar",
+      "size": 6859492,
+      "sha256": "21595cf152bd3e5a910d66e4bbcf4f9b19a16bd596f3a29a01084b67876d43ce",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/buriedalive-1.2.1.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/capitalmod-1.6.6.jar",
+      "size": 537299,
+      "sha256": "23f412bebee4934f875fe53599dc07a8fa69cfcf93d4ff2023fce7c9aff98012",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/capitalmod-1.6.6.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/cobblemon-all-moves-tm-1.21.11.jar",
+      "size": 146018,
+      "sha256": "45605547edd500e29979340e468276cc0cef4d9e871c3489ced0a927e4461f4e",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/cobblemon-all-moves-tm-1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/Cobblemon-neoforge-1.8.4.10+1.21.11.jar",
+      "size": 322370772,
+      "sha256": "ac726fcc610d076be523de6de73bd3b584faffa451e26af6e807f44317a15372",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/Cobblemon-neoforge-1.8.4.10%2B1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/customcrops-neoforge-1.21.11-1.1.3.jar",
+      "size": 1542341,
+      "sha256": "0c4addd8543210549f79526057d3d062f79792f207f9f7eeef59cc73ca35c623",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/customcrops-neoforge-1.21.11-1.1.3.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/deathchest-1.2.2.jar",
+      "size": 133277,
+      "sha256": "db8caca0ce211660c20735d49dc0a65701c4b541d7b4d53001ee5a5629f0ac5a",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/deathchest-1.2.2.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/entityculling-neoforge-1.12.3-mc1.21.11.jar",
+      "size": 1537874,
+      "sha256": "29b56bfb515d3bb33be5d9ca5b2fd1e269169840c0bfb93b18c2bdd267c1c1e9",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/entityculling-neoforge-1.12.3-mc1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": true,
+      "required": true
+    },
+    {
+      "path": "mods/ferritecore-8.2.0-neoforge.jar",
+      "size": 79272,
+      "sha256": "63619fbcf2938ecc223510e0336f92d754b83c536b4f6e1ec653699c8678e816",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/ferritecore-8.2.0-neoforge.jar",
+      "class": "required-mod",
+      "clientOptimization": true,
+      "required": true
+    },
+    {
+      "path": "mods/fightorflight-neoforge-0.11.4+1.21.11.jar",
+      "size": 1594943,
+      "sha256": "bbd6ba56747917f6f05993830ef87e3e1d4edc2d1d1a1d7e5044bd28c01c469a",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/fightorflight-neoforge-0.11.4%2B1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/ImmediatelyFast-NeoForge-1.14.4-1.21.11.jar",
+      "size": 313536,
+      "sha256": "8618aa52059115fe9e4eeafcc68ef20ac41b0fd601dea485dee44160952bc02e",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/ImmediatelyFast-NeoForge-1.14.4-1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": true,
+      "required": true
+    },
+    {
+      "path": "mods/kotlinforforge-6.5.0-all.jar",
+      "size": 7311078,
+      "sha256": "b2016147fcc3c7559fac86b517e30b832fb4dbb8349452ba60d0b95fedaf9150",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/kotlinforforge-6.5.0-all.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/mega_showdown-neoforge-1.4+1.8.4+1.21.11.jar",
+      "size": 20781845,
+      "sha256": "d636fdcebd131b32a60e03e34f59f672259830b1878a485f8463afff24f20afb",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/mega_showdown-neoforge-1.4%2B1.8.4%2B1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/pokettown-1.3.4.jar",
+      "size": 1577563,
+      "sha256": "c8d6f6dc4464cabb68803fed933ec74351f653e157ce28602a17dfda33ebe107",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/pokettown-1.3.4.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/sodium-neoforge-0.8.15+mc1.21.11.jar",
+      "size": 1143783,
+      "sha256": "4a35b9177f92664332a63a38686187bbaef942603a3afeb8cd7a62d5ed5e7610",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/sodium-neoforge-0.8.15%2Bmc1.21.11.jar",
+      "class": "required-mod",
+      "clientOptimization": true,
+      "required": true
+    },
+    {
+      "path": "mods/spearpillar-1.2.5.jar",
+      "size": 3688746,
+      "sha256": "912e9a0eed4775a382b12ccccefbeac4d49b801b97375ba0d9d67d9847e651c8",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/spearpillar-1.2.5.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "mods/technicalenchant-1.3.2.jar",
+      "size": 508610,
+      "sha256": "84791dbd12d9a846e5ef39bdc1f8041c8cf43f572ebc88e8557dd2c4b243943c",
+      "url": "https://github.com/snowmanhead/yarposeop-launcher/releases/download/modpack-v1.0.2/technicalenchant-1.3.2.jar",
+      "class": "required-mod",
+      "clientOptimization": false,
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/crop_economy.json",
+      "size": 20413,
+      "sha256": "f60fa68984df2b4c4984cb9903493824e01a3722b6e96da494b79a8f3e8e46f4",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/crop_economy.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/.pokettown_shops_v3",
+      "size": 50,
+      "sha256": "19ef8a53161d1a393618034fbf779b16c326847a3d28c13e29f7869effbde4bc",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/.pokettown_shops_v3",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/.pokettown_shops_v4",
+      "size": 50,
+      "sha256": "2ed3c3713400f020676c137bb2a5cea3c3c309bab97cf0db3dbf5a3b0c38a7d3",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/.pokettown_shops_v4",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/.pokettown_shops_v5",
+      "size": 50,
+      "sha256": "2ed3c3713400f020676c137bb2a5cea3c3c309bab97cf0db3dbf5a3b0c38a7d3",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/.pokettown_shops_v5",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/boundary_shop.json",
+      "size": 2926,
+      "sha256": "1dc48810ec448fd954ec9f1d7bf81921f1856646e3190eb2328b4dbb599e1d30",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/boundary_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/breeding_specialist_shop.json",
+      "size": 16126,
+      "sha256": "f242b86e8c5b4f4f051a9dba7c2a34c512298a280c0df8f8329b9e66d3d932c5",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/breeding_specialist_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/building_blocks_shop.json",
+      "size": 33104,
+      "sha256": "17289301028cfe8bb1add93b7f586fbdd24d66522d005a2e8034847d5c786dfa",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/building_blocks_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/custom_crops_shop.json",
+      "size": 42453,
+      "sha256": "9c352196deaa360c6ef09621d1a2835c5f280957cd5306f875c0a4aacbfbc479",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/custom_crops_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/farmer_shop.json",
+      "size": 8659,
+      "sha256": "554abd690c0a90f0d63b8696e6517b793a0826dd0fd8f9fd920d17879e70d13d",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/farmer_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/fossil_exchange_shop.json",
+      "size": 10184,
+      "sha256": "8ac736d69260507a3586bdf273abda7e2c5f0a8d72533cb7e6365d952cb2eca3",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/fossil_exchange_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/general_shop.json",
+      "size": 21199,
+      "sha256": "5002066487dfb574ac7a66e8584d1793b1e1b84b9f2ba2f53670e77b59127bbd",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/general_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/pokemon_daily_mart.json",
+      "size": 31718,
+      "sha256": "b6f99d02c665c6dd766e91526dd0cb33a00d3fef3227f45a501ec7678b284b44",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/pokemon_daily_mart.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/pokemon_growth_mart.json",
+      "size": 41484,
+      "sha256": "ea25bb7b1c9dfca106864a8d39726f3ab3eca7f40858f51edc238b2fe870969a",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/pokemon_growth_mart.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/special_battle_lab_shop.json",
+      "size": 90417,
+      "sha256": "b3a56d17f07bd32caecc7b8859ce201c7c0b9bb703dd54bd5ca476347b5b4bfe",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/special_battle_lab_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/tm_move_shop.json",
+      "size": 2280,
+      "sha256": "6f504bce94a7cdb954c8153b2406c7f783d32beacb2178c36fe1fdb6bc33ee28",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/tm_move_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod/shops/vanity_cosmetic_shop.json",
+      "size": 8059,
+      "sha256": "275e22ce5019c0fd831faad76ba039aa18b1ce0076de1a77a5adc3278f598d82",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod/shops/vanity_cosmetic_shop.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/capitalmod-common.toml",
+      "size": 912,
+      "sha256": "37a456df80e0206de53f10ed42eaad0430c48c8da703ac8aa70c5de9dcdf07ab",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/capitalmod-common.toml",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/cobblemon/main.json",
+      "size": 4136,
+      "sha256": "ac528062f847df1550f8648a3a81b31a7e78202901fc7a6f08090bce5d5020f5",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/cobblemon/main.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/ferritecore-mixin.toml",
+      "size": 1603,
+      "sha256": "1356f9d52b2dcb2afa5a593e53c286d9c1c3778a6f8b1cf761953b185b7dce78",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/ferritecore-mixin.toml",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/fightorflight.json5",
+      "size": 19288,
+      "sha256": "64bbe62f80920467f6420fad523e5c38841737933cdcb3978e8582e1e68d8a44",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/fightorflight.json5",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/fightorflight_moves.json5",
+      "size": 13158,
+      "sha256": "4a42a31515ff75d8623ddb4eb94e3268a986d51248ea28068dda4bc507d28a0b",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/fightorflight_moves.json5",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/fightorflight_visual_effect.json5",
+      "size": 1868,
+      "sha256": "3325202d7ee8b839150bd6abe2208df29453e618ec911e9e6719d366ec8691b4",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/fightorflight_visual_effect.json5",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/mega_showdown/config.json",
+      "size": 571,
+      "sha256": "561a929b28f46c14e1c4e60f98ac45f715620950643797d35f2d8aa3ba1a26b6",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/mega_showdown/config.json",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "config/neoforge-common.toml",
+      "size": 1050,
+      "sha256": "8575eb5db529376141370dc9cf80bc762c4c70c22f538d3c89254b592e329f73",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/config/neoforge-common.toml",
+      "class": "managed-config",
+      "required": true
+    },
+    {
+      "path": "resourcepacks/Fancy-GUI-Overhaul-Dark.zip",
+      "size": 135554,
+      "sha256": "e3e8b82f60e101c7eba3ce09415258c3829756fc4f0606199bc6b20509c88d32",
+      "url": "https://raw.githubusercontent.com/snowmanhead/yarposeop-launcher/main/distribution/releases/1.0.2/files/resourcepacks/Fancy-GUI-Overhaul-Dark.zip",
+      "class": "optional-client",
+      "type": "resourcepack",
+      "autoEnable": true,
+      "required": true
+    }
+  ],
+  "signatureAlgorithm": "ed25519",
+  "signature": "+ZDgz4xd+Shc6mjnXUcVu4P1K76oPrcXCTmfv2pAFLdKbv7tZqE9GFRbICEkl04rqMhRIZWUGogcU/0c1AB7Bg=="
+}

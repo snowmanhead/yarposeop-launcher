@@ -1,0 +1,670 @@
+{
+    "shop_id":  "building_blocks_shop",
+    "title":  "건축 블록 상점",
+    "categories":  [
+                       {
+                           "id":  "terracotta",
+                           "name":  "테라코타",
+                           "icon":  "minecraft:terracotta",
+                           "sort_order":  1
+                       },
+                       {
+                           "id":  "concrete",
+                           "name":  "콘크리트",
+                           "icon":  "minecraft:white_concrete",
+                           "sort_order":  2
+                       }
+                   ],
+    "products":  [
+                     {
+                         "id":  "blk_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:terracotta",
+                         "display_name":  "테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_white_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:white_terracotta",
+                         "display_name":  "하얀색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_gray_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:light_gray_terracotta",
+                         "display_name":  "회백색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_gray_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:gray_terracotta",
+                         "display_name":  "회색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_black_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:black_terracotta",
+                         "display_name":  "검은색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_brown_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:brown_terracotta",
+                         "display_name":  "갈색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_red_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:red_terracotta",
+                         "display_name":  "빨간색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_orange_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:orange_terracotta",
+                         "display_name":  "주황색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_yellow_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:yellow_terracotta",
+                         "display_name":  "노란색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_lime_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:lime_terracotta",
+                         "display_name":  "연두색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_green_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:green_terracotta",
+                         "display_name":  "초록색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_cyan_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:cyan_terracotta",
+                         "display_name":  "청록색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_blue_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:light_blue_terracotta",
+                         "display_name":  "하늘색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_blue_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:blue_terracotta",
+                         "display_name":  "파란색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_purple_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:purple_terracotta",
+                         "display_name":  "보라색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_magenta_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:magenta_terracotta",
+                         "display_name":  "자홍색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_pink_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:pink_terracotta",
+                         "display_name":  "분홍색 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_white_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:white_glazed_terracotta",
+                         "display_name":  "하얀색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_gray_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:light_gray_glazed_terracotta",
+                         "display_name":  "회백색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_gray_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:gray_glazed_terracotta",
+                         "display_name":  "회색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_black_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:black_glazed_terracotta",
+                         "display_name":  "검은색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_brown_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:brown_glazed_terracotta",
+                         "display_name":  "갈색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_red_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:red_glazed_terracotta",
+                         "display_name":  "빨간색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_orange_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:orange_glazed_terracotta",
+                         "display_name":  "주황색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_yellow_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:yellow_glazed_terracotta",
+                         "display_name":  "노란색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_lime_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:lime_glazed_terracotta",
+                         "display_name":  "연두색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_green_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:green_glazed_terracotta",
+                         "display_name":  "초록색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_cyan_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:cyan_glazed_terracotta",
+                         "display_name":  "청록색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_blue_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:light_blue_glazed_terracotta",
+                         "display_name":  "하늘색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_blue_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:blue_glazed_terracotta",
+                         "display_name":  "파란색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_purple_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:purple_glazed_terracotta",
+                         "display_name":  "보라색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_magenta_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:magenta_glazed_terracotta",
+                         "display_name":  "자홍색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_pink_glazed_terracotta",
+                         "category":  "terracotta",
+                         "item":  "minecraft:pink_glazed_terracotta",
+                         "display_name":  "분홍색 유광 테라코타",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_white_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:white_concrete",
+                         "display_name":  "하얀색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_gray_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:light_gray_concrete",
+                         "display_name":  "회백색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_gray_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:gray_concrete",
+                         "display_name":  "회색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_black_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:black_concrete",
+                         "display_name":  "검은색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_brown_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:brown_concrete",
+                         "display_name":  "갈색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_red_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:red_concrete",
+                         "display_name":  "빨간색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_orange_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:orange_concrete",
+                         "display_name":  "주황색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_yellow_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:yellow_concrete",
+                         "display_name":  "노란색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_lime_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:lime_concrete",
+                         "display_name":  "연두색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_green_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:green_concrete",
+                         "display_name":  "초록색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_cyan_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:cyan_concrete",
+                         "display_name":  "청록색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_blue_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:light_blue_concrete",
+                         "display_name":  "하늘색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_blue_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:blue_concrete",
+                         "display_name":  "파란색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_purple_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:purple_concrete",
+                         "display_name":  "보라색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_magenta_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:magenta_concrete",
+                         "display_name":  "자홍색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_pink_concrete",
+                         "category":  "concrete",
+                         "item":  "minecraft:pink_concrete",
+                         "display_name":  "분홍색 콘크리트",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_white_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:white_concrete_powder",
+                         "display_name":  "하얀색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_gray_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:light_gray_concrete_powder",
+                         "display_name":  "회백색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_gray_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:gray_concrete_powder",
+                         "display_name":  "회색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_black_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:black_concrete_powder",
+                         "display_name":  "검은색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_brown_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:brown_concrete_powder",
+                         "display_name":  "갈색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_red_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:red_concrete_powder",
+                         "display_name":  "빨간색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_orange_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:orange_concrete_powder",
+                         "display_name":  "주황색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_yellow_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:yellow_concrete_powder",
+                         "display_name":  "노란색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_lime_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:lime_concrete_powder",
+                         "display_name":  "연두색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_green_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:green_concrete_powder",
+                         "display_name":  "초록색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_cyan_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:cyan_concrete_powder",
+                         "display_name":  "청록색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_light_blue_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:light_blue_concrete_powder",
+                         "display_name":  "하늘색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_blue_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:blue_concrete_powder",
+                         "display_name":  "파란색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_purple_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:purple_concrete_powder",
+                         "display_name":  "보라색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_magenta_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:magenta_concrete_powder",
+                         "display_name":  "자홍색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     },
+                     {
+                         "id":  "blk_pink_concrete_powder",
+                         "category":  "concrete",
+                         "item":  "minecraft:pink_concrete_powder",
+                         "display_name":  "분홍색 콘크리트 가루",
+                         "price":  8,
+                         "stock":  -1,
+                         "max_per_purchase":  -1,
+                         "description":  "건축용 블록 자재"
+                     }
+                 ]
+}
